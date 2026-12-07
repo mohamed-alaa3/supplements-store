@@ -110,7 +110,7 @@
         @case ('success') {
           <div class="product-grid">
             @for (product of products(); track product._id; let i = $index) {
-              <div appReveal [revealDelay]="(i % 4) * 0.05">
+              <div appReveal revealFrom="zoom" [revealDelay]="(i % 4) * 0.07">
                 <app-product-card [product]="product" [isWishlisted]="isWishlisted(product._id)" (toggleWishlist)="onToggleWishlist($event)"></app-product-card>
               </div>
             }

@@ -5,6 +5,7 @@ import {
   OnDestroy,
   OnInit,
   ViewChild,
+  computed,
   signal,
 } from "@angular/core";
 
@@ -28,6 +29,10 @@ import { AuthService } from "../../core/services/auth.service";
 
 import { TranslatePipe } from "../../core/i18n/translate.pipe";
 import { RevealDirective } from "../../core/motion/reveal.directive";
+import { MagneticDirective } from "../../core/motion/magnetic.directive";
+import { CountUpDirective } from "../../core/motion/count-up.directive";
+import { TiltDirective } from "../../core/motion/tilt.directive";
+import { ParallaxDirective } from "../../core/motion/parallax.directive";
 
 import { ProductCardComponent } from "../../shared/components/product-card/product-card.component";
 import { SectionHeaderComponent } from "../../shared/components/section-header/section-header.component";
@@ -46,6 +51,10 @@ type AsyncState = "loading" | "success" | "empty" | "error";
     RouterLink,
     TranslatePipe,
     RevealDirective,
+    MagneticDirective,
+    CountUpDirective,
+    TiltDirective,
+    ParallaxDirective,
     ProductCardComponent,
     SectionHeaderComponent,
     LoadingSkeletonComponent,
@@ -72,6 +81,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   @ViewChild("heroMedia")
   heroMedia?: ElementRef<HTMLElement>;
 
+  @ViewChild("heroSection")
+  heroSection?: ElementRef<HTMLElement>;
+
   @ViewChild("bannerSwiperEl")
   bannerSwiperEl?: ElementRef<HTMLElement>;
 
@@ -95,6 +107,88 @@ export class HomeComponent implements OnInit, OnDestroy {
   bundlesState = signal<AsyncState>("loading");
 
   private bannerSwiper?: Swiper;
+
+  /** Hero headline split into lines so each can slide up from a mask. */
+  readonly heroLines = computed(() =>
+    this.lang.lang() === "ar"
+      ? ["تمرّن بقوة.", "تعافَ بذكاء."]
+      : ["Train harder.", "Recover smarter."],
+  );
+
+  /** Up to three real product shots float in the hero stage. */
+  readonly heroProducts = computed(() =>
+    [...this.featured(), ...this.bestSellers()]
+      .filter((p, i, all) => !!p.primaryImageUrl && all.findIndex((x) => x._id === p._id) === i)
+      .slice(0, 3),
+  );
+
+  readonly marqueeBrands = [
+    "Optimum Nutrition",
+    "Dymatize",
+    "MuscleTech",
+    "BSN",
+    "Rule 1",
+    "Applied Nutrition",
+    "BioTechUSA",
+    "Scitec Nutrition",
+    "Myprotein",
+    "Xtend",
+    "Quest",
+    "Barebells",
+    "NOW Foods",
+    "Solgar",
+  ];
+
+  readonly features = [
+    {
+      icon: "🛡️",
+      titleEn: "100% authentic",
+      titleAr: "أصلي 100%",
+      bodyEn: "Sourced from official distributors, every tub sealed and batch-verified.",
+      bodyAr: "من الموزعين الرسميين مباشرة، كل عبوة مختومة ومتحقق من تشغيلتها.",
+    },
+    {
+      icon: "🚚",
+      titleEn: "Fast delivery",
+      titleAr: "توصيل سريع",
+      bodyEn: "48-hour delivery across Egypt, free on orders over 1,500 EGP.",
+      bodyAr: "توصيل خلال 48 ساعة لكل المحافظات، ومجاني للطلبات فوق 1500 جنيه.",
+    },
+    {
+      icon: "💵",
+      titleEn: "Cash on delivery",
+      titleAr: "الدفع عند الاستلام",
+      bodyEn: "Pay when your order arrives — no card needed.",
+      bodyAr: "ادفع لما طلبك يوصلك، من غير أي كارت.",
+    },
+    {
+      icon: "🧪",
+      titleEn: "Expert advice",
+      titleAr: "نصيحة متخصصة",
+      bodyEn: "Not sure what to stack? Our coaches help you build the right plan.",
+      bodyAr: "مش عارف تختار إيه؟ مدربينا يساعدوك تختار المناسب لهدفك.",
+    },
+  ];
+
+  /* ------------------------------------------------------------------------
+     Hero pointer parallax — writes --mx/--my (-1..1) on the hero section;
+     CSS layers translate by different depths for a 3D feel.
+  ------------------------------------------------------------------------ */
+
+  onHeroPointer(event: PointerEvent): void {
+    if (event.pointerType !== "mouse" || !this.motion.canAnimate()) return;
+    const el = this.heroSection?.nativeElement;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (((event.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+    el.style.setProperty("--my", (((event.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+  }
+
+  resetHeroPointer(): void {
+    const el = this.heroSection?.nativeElement;
+    el?.style.setProperty("--mx", "0");
+    el?.style.setProperty("--my", "0");
+  }
 
   constructor(
     private productService: ProductService,
@@ -187,15 +281,19 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
 
     if (this.heroTitle) {
+      const title = this.heroTitle.nativeElement;
+      tl.set(title, { opacity: 1 }, "-=0.25");
       tl.fromTo(
-        this.heroTitle.nativeElement,
-        { y: 26 },
+        title.querySelectorAll(".hero__line-inner"),
+        { yPercent: 110, rotate: 4 },
         {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
+          yPercent: 0,
+          rotate: 0,
+          duration: 1,
+          stagger: 0.12,
+          ease: "expo.out",
         },
-        "-=0.25",
+        "<",
       );
     }
 
@@ -230,14 +328,17 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.heroMedia.nativeElement,
         {
           opacity: 0,
-          scale: 1.06,
+          scale: 0.85,
+          rotate: -4,
         },
         {
           opacity: 1,
           scale: 1,
-          duration: 0.9,
+          rotate: 0,
+          duration: 1.3,
+          ease: "elastic.out(1, 0.75)",
         },
-        "-=0.9",
+        "-=1.1",
       );
     }
   }

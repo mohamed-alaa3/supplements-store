@@ -8,11 +8,12 @@ import { MediaUrlPipe } from '../../../core/pipes/media-url.pipe';
 import { RatingComponent } from '../rating/rating.component';
 import { PriceTagComponent } from '../price-tag/price-tag.component';
 import { StockBadgeComponent } from '../stock-badge/stock-badge.component';
+import { TiltDirective } from '../../../core/motion/tilt.directive';
 
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, MediaUrlPipe, RatingComponent, PriceTagComponent, StockBadgeComponent],
+  imports: [CommonModule, RouterLink, TranslatePipe, MediaUrlPipe, RatingComponent, PriceTagComponent, StockBadgeComponent, TiltDirective],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.scss'
 })
@@ -20,6 +21,8 @@ export class ProductCardComponent {
   @Input({ required: true }) product!: ProductListItem;
   @Input() isWishlisted = false;
   @Output() toggleWishlist = new EventEmitter<ProductListItem>();
+
+  imgLoaded = false;
 
   constructor(public lang: LanguageService) {}
 

@@ -509,3 +509,160 @@
   }
 
 }
+
+/* =========================================================
+   MOTION LAYER — tilt, image zoom, aura, CTA slide-up
+========================================================= */
+
+.product-card {
+  position: relative;
+  will-change: transform;
+  outline: 1px solid transparent;
+  transition:
+    box-shadow var(--dur-slow) var(--ease-standard),
+    outline-color var(--dur-slow) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    /* translate handled by appTilt (scale) — keep only the lift shadow */
+    transform: none;
+    outline-color: color-mix(in srgb, var(--color-volt) 55%, transparent);
+    box-shadow:
+      var(--shadow-raised),
+      0 30px 60px -30px color-mix(in srgb, var(--color-volt) 55%, transparent);
+  }
+}
+
+/* Real packshots: show the whole product on a soft studio backdrop */
+.product-card__media {
+  background:
+    radial-gradient(circle at 50% 38%, #ffffff 0%, #f3f1ec 70%, #e9e5dc 100%);
+}
+
+:root[data-theme='dark'] .product-card__media {
+  background:
+    radial-gradient(circle at 50% 38%, #f4f4f1 0%, #dcdad3 75%, #c9c6bc 100%);
+}
+
+.product-card__media img.product-card__img {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  padding: 12%;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: scale(0.92) translateY(8px);
+  transition:
+    transform 0.9s var(--ease-standard),
+    opacity 0.6s var(--ease-standard),
+    filter 0.6s var(--ease-standard);
+}
+
+.product-card__media img.product-card__img.is-loaded {
+  opacity: 1;
+  transform: none;
+}
+
+.product-card__aura {
+  position: absolute;
+  inset: 18% 18% 8%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-volt) 55%, transparent), transparent 70%);
+  filter: blur(18px);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--dur-slow) var(--ease-standard), transform 0.8s var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .product-card:hover .product-card__media img.product-card__img.is-loaded {
+    transform: scale(1.1) translateY(-4%) rotate(-2deg);
+    filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.22));
+  }
+
+  .product-card:hover .product-card__aura {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+/* "View product" pill slides up from the bottom of the image */
+.product-card__cta {
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-end: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(120%);
+  transition: transform 0.5s var(--ease-standard), opacity 0.4s var(--ease-standard);
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .product-card__cta {
+  background: var(--color-volt);
+  color: var(--color-volt-ink);
+}
+
+.product-card__cta svg {
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+html[dir='rtl'] .product-card__cta svg {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+  .product-card:hover .product-card__cta {
+    opacity: 1;
+    transform: none;
+  }
+
+  .product-card:hover .product-card__cta svg {
+    translate: 4px 0;
+  }
+
+  html[dir='rtl'] .product-card:hover .product-card__cta svg {
+    translate: -4px 0;
+  }
+}
+
+.product-card__name {
+  transition: color var(--dur-base) var(--ease-standard);
+}
+
+/* Badges pop in, best-seller glows */
+.product-card__badges .badge {
+  animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.product-card__badges .badge:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.badge--pulse {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ember) 60%, transparent);
+  animation:
+    pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    badge-glow 2.4s ease-out 1s infinite;
+}
+
+@keyframes badge-glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ember) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+.product-card__wishlist.is-active svg {
+  animation: heart-beat 0.7s ease-in-out;
+}
