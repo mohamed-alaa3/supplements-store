@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import gsap from 'gsap';
@@ -25,6 +25,9 @@ import { WishlistService } from './core/services/wishlist.service';
 })
 export class AppComponent {
   @ViewChild('outletHost') outletHost?: ElementRef<HTMLElement>;
+  @ViewChild('progressBar') progressBar?: ElementRef<HTMLElement>;
+
+  readonly showBackToTop = signal(false);
 
   // Injected here (not just inside child components) so theme/language
   // side effects (html[data-theme]/html[dir]) apply before first paint.
@@ -49,9 +52,28 @@ export class AppComponent {
     });
   }
 
+  @HostListener('window:scroll')
+  onScroll(): void {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? window.scrollY / max : 0;
+    this.progressBar?.nativeElement.style.setProperty('--progress', progress.toFixed(4));
+    const show = window.scrollY > 600;
+    if (show !== this.showBackToTop()) this.showBackToTop.set(show);
+  }
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: this.motion.canAnimate() ? 'smooth' : 'auto' });
+  }
+
   private playPageTransition(): void {
+    // Browsers with the View Transitions API animate routes via CSS
+    // (styles.scss ::view-transition-*). This GSAP fallback covers the rest.
     const host = this.outletHost?.nativeElement;
-    if (!host || !this.motion.canAnimate()) return;
-    gsap.fromTo(host, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
+    if (!host || !this.motion.canAnimate() || 'startViewTransition' in document) return;
+    gsap.fromTo(
+      host,
+      { opacity: 0, y: 24, filter: 'blur(6px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'expo.out', clearProps: 'filter,transform' }
+    );
   }
 }

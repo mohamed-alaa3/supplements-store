@@ -27,6 +27,11 @@ export class MediaUrlPipe implements PipeTransform {
       return url;
     }
 
+    // Static images bundled with the frontend (e.g. seeded product photos).
+    if (/^\/?assets\//i.test(url)) {
+      return url.startsWith("/") ? url : `/${url}`;
+    }
+
     return `${MediaUrlPipe.apiOrigin}${url.startsWith("/") ? "" : "/"}${url}`;
   }
 }

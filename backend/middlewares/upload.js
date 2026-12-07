@@ -5,7 +5,11 @@ const env = require('../config/env');
 
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-const uploadRoot = path.resolve(__dirname, '..', env.uploadDir);
+// Vercel's filesystem is read-only except /tmp (and /tmp is not persistent:
+// uploads there survive only for the life of the function instance).
+const uploadRoot = process.env.VERCEL
+  ? path.join('/tmp', env.uploadDir)
+  : path.resolve(__dirname, '..', env.uploadDir);
 if (!fs.existsSync(uploadRoot)) fs.mkdirSync(uploadRoot, { recursive: true });
 
 const storage = multer.diskStorage({

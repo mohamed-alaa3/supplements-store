@@ -17,8 +17,16 @@ const { apiLimiter } = require('./middlewares/rateLimit');
  */
 const app = express();
 
-app.use(helmet());
-app.use(cors({ origin: env.clientUrl, credentials: true }));
+// Behind Vercel's / any reverse proxy: needed so rate limiting and req.ip
+// use the real client IP from X-Forwarded-For.
+app.set('trust proxy', 1);
+
+// CLIENT_URL may hold several comma-separated origins
+// (e.g. the Vercel frontend + http://localhost:4200).
+const allowedOrigins = env.clientUrl.split(',').map((o) => o.trim()).filter(Boolean);
+
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors({ origin: allowedOrigins.length > 1 ? allowedOrigins : allowedOrigins[0], credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(mongoSanitize());
@@ -28,7 +36,7 @@ app.use(mongoSanitize());
 // Neither format logs headers or the body, so secrets/JWTs are never logged.
 app.use(morgan(env.isProduction ? 'combined' : 'dev'));
 
-app.use('/uploads', express.static(path.resolve(__dirname, env.uploadDir)));
+app.use('/uploads', express.static(require('./middlewares/upload').uploadRoot));
 
 app.use('/api', apiLimiter, apiRoutes);
 

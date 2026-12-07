@@ -2,18 +2,30 @@ const mongoose = require('mongoose');
 const slugify = require('slugify');
 
 const BRANDS = [
-  { name: 'IronCore', country: 'EG', description: 'Whey and mass-gain protein specialist.' },
-  { name: 'PeakForm', country: 'EG', description: 'Pre-workout and performance formulas.' },
-  { name: 'PureVital', country: 'EG', description: 'Everyday vitamins and minerals.' },
-  { name: 'FlexPro Nutrition', country: 'US', description: 'Premium isolate and casein proteins.' },
-  { name: 'TitanFuel', country: 'US', description: 'Creatine and strength-focused supplements.' },
-  { name: 'HydraCharge', country: 'EG', description: 'Electrolyte and hydration formulas.' },
-  { name: 'VitaCore', country: 'DE', description: 'Clinically-dosed vitamin and mineral lines.' },
-  { name: 'AminoLab', country: 'US', description: 'BCAA, EAA and recovery amino blends.' },
-  { name: 'SnackFit', country: 'EG', description: 'High-protein bars, cookies and snacks.' },
-  { name: 'GymGear Pro', country: 'CN', description: 'Shakers and training accessories.' },
-  { name: 'NitroBlast', country: 'US', description: 'High-stimulant pre-workout and pump formulas.' },
-  { name: 'DailyBalance', country: 'EG', description: 'Affordable everyday wellness supplements.' }
+  { name: 'Optimum Nutrition', country: 'US', description: 'Makers of Gold Standard 100% Whey, the world’s best-selling whey protein.' },
+  { name: 'Dymatize', country: 'US', description: 'ISO100 hydrolyzed whey isolate and performance proteins.' },
+  { name: 'MuscleTech', country: 'US', description: 'Research-driven proteins and performance supplements since 1995.' },
+  { name: 'BSN', country: 'US', description: 'Syntha-6 and flavour-first protein blends.' },
+  { name: 'Rule 1', country: 'US', description: 'Clean, transparent-label proteins and essentials.' },
+  { name: 'Applied Nutrition', country: 'GB', description: 'UK sports nutrition: ISO-XP, ABE pre-workout and Creapure creatine.' },
+  { name: 'BioTechUSA', country: 'HU', description: 'European sports nutrition brand behind Iso Whey Zero.' },
+  { name: 'Scitec Nutrition', country: 'HU', description: 'Premium proteins, amino acids and BCAA Xpress.' },
+  { name: 'Myprotein', country: 'GB', description: 'Europe’s No.1 online sports nutrition brand — Impact Whey and more.' },
+  { name: 'Kevin Levrone', country: 'PL', description: 'Signature Series supplements from the bodybuilding legend.' },
+  { name: 'Mutant', country: 'CA', description: 'Hardcore mass gainers and pre-workouts from Canada.' },
+  { name: 'Nutrex Research', country: 'US', description: 'Clinically dosed pre-workouts like Outlift.' },
+  { name: 'Xtend', country: 'US', description: 'The original 7g BCAA formula with electrolytes.' },
+  { name: 'Science in Sport', country: 'GB', description: 'Endurance fuel, gels and GO Electrolyte drinks.' },
+  { name: 'High5', country: 'GB', description: 'Zero-sugar electrolyte tablets for everyday hydration.' },
+  { name: 'Powerade', country: 'US', description: 'Ready-to-drink isotonic sports drinks.' },
+  { name: 'NOW Foods', country: 'US', description: 'Family-owned maker of vitamins and minerals since 1968.' },
+  { name: 'Solgar', country: 'US', description: 'Gold-standard vitamins in amber glass since 1947.' },
+  { name: 'Centrum', country: 'US', description: 'The world’s No.1 multivitamin brand.' },
+  { name: "Nature's Bounty", country: 'US', description: 'Trusted vitamins, fish oil and minerals.' },
+  { name: 'Quest Nutrition', country: 'US', description: 'High-protein, low-sugar bars and chips.' },
+  { name: 'Barebells', country: 'SE', description: 'Swedish protein bars with no added sugar.' },
+  { name: 'Grenade', country: 'GB', description: 'Carb Killa high-protein, low-sugar bars.' },
+  { name: 'BlenderBottle', country: 'US', description: 'The original shaker cup with the BlenderBall whisk.' }
 ];
 
 const CATEGORIES = [
@@ -51,7 +63,8 @@ function generateCatalog() {
       nameEn: c.nameEn,
       slug,
       parent: null,
-      imageUrl: `https://placehold.co/600x400/16a34a/ffffff.png?text=${encodeURIComponent(c.nameEn)}`,
+      // Composited from the real product photos in frontend/src/assets/products.
+      imageUrl: `/assets/categories/${slug}.jpg`,
       isActive: true,
       sortOrder: c.sortOrder
     };

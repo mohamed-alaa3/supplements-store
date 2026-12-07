@@ -159,3 +159,51 @@
   background: var(--color-surface);
   font-size: 1rem;
 }
+
+/* ==========================================================================
+   Motion layer — studio backdrop for real packshots, hover zoom, add-to-cart
+   ========================================================================== */
+.pd-gallery__main {
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f1eee8 70%, #e6e1d6 100%);
+}
+.pd-gallery__main img,
+.pd-gallery__main .swiper-slide img {
+  object-fit: contain;
+  padding: 8%;
+  mix-blend-mode: multiply;
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+  transition: transform 0.5s var(--ease-standard);
+}
+.pd-gallery__main-wrap.is-zooming .swiper-slide-active img {
+  transform: scale(1.7);
+  cursor: zoom-in;
+}
+.pd-gallery__thumb img {
+  object-fit: contain;
+  background: #fff;
+  transition: transform var(--dur-base) var(--ease-standard), opacity var(--dur-base) var(--ease-standard);
+}
+.pd-gallery__thumb:hover img { transform: scale(1.08); }
+
+.variant-chip {
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+.variant-chip:hover:not(:disabled) { transform: translateY(-2px); }
+.variant-chip.is-selected {
+  animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--color-volt) 90%, transparent);
+}
+
+.pd-buybox__add:not(:disabled) {
+  animation: pulse-ring 2.4s ease-out 1.2s 3;
+}
+.pd-buybox__wishlist.is-active svg { animation: heart-beat 0.7s ease-in-out; }
+
+.review-item {
+  transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
+}
+.review-item:hover { transform: translateX(4px); }

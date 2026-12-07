@@ -20,12 +20,12 @@
       <div class="pd__grid">
         <!-- Gallery -->
         <div class="pd-gallery">
-          <div class="pd-gallery__main-wrap">
+          <div class="pd-gallery__main-wrap" (pointermove)="onGalleryMove($event)" (pointerleave)="onGalleryLeave($event)">
             <div #mainSwiperEl class="swiper pd-gallery__main">
               <div class="swiper-wrapper">
                 @for (img of images(); track img._id) {
                   <div class="swiper-slide">
-                    <img [src]="img.url | mediaUrl" [alt]="lang.pick(img.altAr, img.altEn) || productName()" loading="lazy" />
+                    <img [src]="img.url | mediaUrl" [alt]="lang.pick(img.altAr, img.altEn) || productName()" referrerpolicy="no-referrer" />
                   </div>
                 } @empty {
                   <div class="swiper-slide pd-gallery__placeholder"></div>
@@ -40,7 +40,7 @@
               <div class="swiper-wrapper">
                 @for (img of images(); track img._id) {
                   <div class="swiper-slide pd-gallery__thumb">
-                    <img [src]="img.url | mediaUrl" [alt]="lang.pick(img.altAr, img.altEn) || productName()" loading="lazy" />
+                    <img [src]="img.url | mediaUrl" [alt]="lang.pick(img.altAr, img.altEn) || productName()" loading="lazy" referrerpolicy="no-referrer" />
                   </div>
                 }
               </div>
@@ -119,7 +119,7 @@
       </div>
 
       <!-- Reviews -->
-      <section class="pd-reviews" appReveal>
+      <section class="pd-reviews" appReveal revealFrom="blur">
         <h2 class="text-h2">{{ 'common.reviews' | t }}</h2>
 
         @switch (reviewsState()) {
@@ -129,7 +129,7 @@
           @case ('success') {
             <ul class="review-list">
               @for (r of reviews(); track r._id) {
-                <li class="review-item">
+                <li class="review-item" appReveal [revealDelay]="0.05">
                   <app-rating [value]="r.rating" size="sm"></app-rating>
                   @if (r.title) { <p class="review-item__title">{{ r.title }}</p> }
                   <p class="text-muted">{{ r.comment }}</p>

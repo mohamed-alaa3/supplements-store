@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import gsap from 'gsap';
+import { flyToCart } from '../../core/motion/fly-to-cart';
 import Swiper from 'swiper';
 import { Thumbs, FreeMode, Navigation } from 'swiper/modules';
 
@@ -134,7 +135,31 @@ export class ProductDetailsComponent implements OnInit {
   private playEntrance(): void {
     const box = this.buyBox?.nativeElement;
     if (!box || !this.motion.canAnimate()) return;
-    gsap.fromTo(box, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+    const gallery = this.mainSwiperEl?.nativeElement.closest('.pd-gallery');
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    if (gallery) {
+      tl.fromTo(gallery, { opacity: 0, scale: 0.94, x: -30 }, { opacity: 1, scale: 1, x: 0, duration: 1.1, clearProps: 'transform' });
+    }
+    tl.fromTo(
+      Array.from(box.children),
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.8, stagger: 0.07, clearProps: 'transform' },
+      gallery ? '-=0.9' : 0
+    );
+  }
+
+  /** Mouse-follow zoom on the active gallery image (desktop only). */
+  onGalleryMove(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse' || !this.motion.canAnimate()) return;
+    const wrap = event.currentTarget as HTMLElement;
+    const r = wrap.getBoundingClientRect();
+    wrap.style.setProperty('--zoom-x', `${((event.clientX - r.left) / r.width) * 100}%`);
+    wrap.style.setProperty('--zoom-y', `${((event.clientY - r.top) / r.height) * 100}%`);
+    wrap.classList.add('is-zooming');
+  }
+
+  onGalleryLeave(event: PointerEvent): void {
+    (event.currentTarget as HTMLElement).classList.remove('is-zooming');
   }
 
   private initGallery(): void {
@@ -233,7 +258,9 @@ export class ProductDetailsComponent implements OnInit {
       next: () => {
         this.addingToCart.set(false);
         this.toast.success(this.lang.pick('تمت الإضافة إلى السلة', 'Added to cart'));
-        this.cartDrawer.open();
+        const activeImg = this.mainSwiperEl?.nativeElement.querySelector<HTMLElement>('.swiper-slide-active img, .swiper-slide img');
+        flyToCart(activeImg);
+        setTimeout(() => this.cartDrawer.open(), this.motion.canAnimate() ? 1000 : 0);
       },
       error: () => this.addingToCart.set(false)
     });

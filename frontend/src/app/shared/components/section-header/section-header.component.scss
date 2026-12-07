@@ -1,12 +1,57 @@
 .section-header {
-  display: flex; align-items: baseline; justify-content: space-between;
+  display: flex; align-items: flex-end; justify-content: space-between;
   gap: var(--space-sm);
   margin-block-end: var(--space-md);
 }
-.section-header__link {
-  font-weight: 600; font-size: 0.9rem;
-  border-bottom: 1px solid var(--color-border-strong);
-  padding-block-end: 2px;
-  transition: border-color var(--dur-fast) var(--ease-standard);
+.section-header h2 {
+  position: relative;
+  padding-block-end: 0.6rem;
 }
-.section-header__link:hover { border-color: var(--color-on-surface); }
+/* Accent bar draws in when the section scrolls into view */
+.section-header h2::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-volt), var(--color-ember));
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: header-bar 1s var(--ease-standard) 0.6s forwards;
+}
+@supports (animation-timeline: view()) {
+  .section-header h2::after {
+    animation: header-bar linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 40%;
+  }
+}
+:host-context(html[dir='rtl']) .section-header h2::after { transform-origin: right center; }
+@keyframes header-bar { to { transform: scaleX(1); } }
+
+.section-header__link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-weight: 700; font-size: 0.9rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    gap var(--dur-base) var(--ease-standard);
+}
+.section-header__link::after {
+  content: '→';
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+:host-context(html[dir='rtl']) .section-header__link::after { content: '←'; }
+.section-header__link:hover {
+  background: var(--color-on-surface);
+  color: var(--color-surface);
+  border-color: var(--color-on-surface);
+  gap: 0.7rem;
+}

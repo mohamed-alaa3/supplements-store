@@ -37,9 +37,9 @@ function generateBundles({ products, variants, brandByName, sellers }) {
   // ---- 1. Beginner Starter Bundle (fixed, flat bundle price) --------------
   {
     const items = [
-      fixedItem('Whey Starter', 'DailyBalance'),
-      fixedItem('Creatine Monohydrate', 'IronCore'),
-      fixedItem('Shaker Bottle 700ml', 'GymGear Pro')
+      fixedItem('Impact Whey Protein', 'Myprotein'),
+      fixedItem('Impact Creatine', 'Myprotein'),
+      fixedItem('Classic Shaker Bottle 28oz', 'BlenderBottle')
     ];
     const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
     bundles.push({
@@ -53,16 +53,16 @@ function generateBundles({ products, variants, brandByName, sellers }) {
       discountType: 'none',
       discountValue: 0,
       isActive: true,
-      imageUrl: 'https://placehold.co/800x600/22c55e/ffffff.png?text=Beginner+Starter+Bundle'
+      imageUrl: '/assets/bundles/beginner-starter.jpg'
     });
   }
 
   // ---- 2. Muscle Building Bundle (fixed, percentage discount) -------------
   {
     const items = [
-      fixedItem('Whey Power Protein', 'IronCore'),
-      fixedItem('Mass Gainer XXL', 'IronCore'),
-      fixedItem('Creatine Monohydrate', 'TitanFuel')
+      fixedItem('Gold Standard 100% Whey', 'Optimum Nutrition'),
+      fixedItem('Serious Mass', 'Optimum Nutrition'),
+      fixedItem('Creatine Monohydrate Micronized', 'Applied Nutrition')
     ];
     bundles.push({
       _id: new mongoose.Types.ObjectId(),
@@ -74,16 +74,16 @@ function generateBundles({ products, variants, brandByName, sellers }) {
       discountType: 'percentage',
       discountValue: 12,
       isActive: true,
-      imageUrl: 'https://placehold.co/800x600/2563eb/ffffff.png?text=Muscle+Building+Bundle'
+      imageUrl: '/assets/bundles/muscle-building.jpg'
     });
   }
 
   // ---- 3. Performance Bundle (fixed, flat bundle price) --------------------
   {
     const items = [
-      fixedItem('Pre-Workout Ignite', 'PeakForm'),
-      fixedItem('BCAA 2:1:1', 'AminoLab'),
-      fixedItem('Beta Alanine', 'PeakForm')
+      fixedItem('ABE Ultimate Pre-Workout', 'Applied Nutrition'),
+      fixedItem('Xtend Original BCAA', 'Xtend'),
+      fixedItem('Gold Creatine', 'Kevin Levrone')
     ];
     const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
     bundles.push({
@@ -97,15 +97,15 @@ function generateBundles({ products, variants, brandByName, sellers }) {
       discountType: 'none',
       discountValue: 0,
       isActive: true,
-      imageUrl: 'https://placehold.co/800x600/f97316/ffffff.png?text=Performance+Bundle'
+      imageUrl: '/assets/bundles/performance.jpg'
     });
   }
 
   // ---- 4. Hydration Bundle (fixed, fixed-amount discount) ------------------
   {
     const items = [
-      fixedItem('Electrolyte Powder', 'HydraCharge'),
-      fixedItem('Hydration Tablets', 'HydraCharge', 2)
+      fixedItem('GO Electrolyte', 'Science in Sport'),
+      fixedItem('ZERO Electrolyte Tablets', 'High5', 2)
     ];
     bundles.push({
       _id: new mongoose.Types.ObjectId(),
@@ -117,7 +117,7 @@ function generateBundles({ products, variants, brandByName, sellers }) {
       discountType: 'fixed',
       discountValue: 80,
       isActive: true,
-      imageUrl: 'https://placehold.co/800x600/0ea5e9/ffffff.png?text=Hydration+Bundle'
+      imageUrl: '/assets/bundles/hydration.jpg'
     });
   }
 
@@ -130,10 +130,10 @@ function generateBundles({ products, variants, brandByName, sellers }) {
     }
 
     const items = [
-      rule('Multivitamin Daily', 'VitaCore', 1, 2),
-      rule('Vitamin D3 5000 IU', 'VitaCore', 0, 2),
-      rule('Magnesium Glycinate', 'PureVital', 0, 2),
-      rule('Omega-3 Fish Oil', 'VitaCore', 0, 2)
+      rule('Opti-Men Multivitamin', 'Optimum Nutrition', 1, 2),
+      rule('Vitamin D-3 2,000 IU', 'NOW Foods', 0, 2),
+      rule('Magnesium Glycinate', 'NOW Foods', 0, 2),
+      rule('Omega-3 Molecularly Distilled', 'NOW Foods', 0, 2)
     ];
 
     bundles.push({
@@ -148,7 +148,7 @@ function generateBundles({ products, variants, brandByName, sellers }) {
       discountType: 'percentage',
       discountValue: 10,
       isActive: true,
-      imageUrl: 'https://placehold.co/800x600/7c3aed/ffffff.png?text=Daily+Wellness+Bundle'
+      imageUrl: '/assets/bundles/daily-wellness.jpg'
     });
   }
 

@@ -1,19 +1,26 @@
-<a class="product-card" [routerLink]="['/products', product._id]">
+<a class="product-card" appTilt [tiltMax]="6" [routerLink]="['/products', product._id]">
+  <span class="tilt-glare" aria-hidden="true"></span>
   <div class="product-card__media">
     @if (product.primaryImageUrl) {
-      <img [src]="product.primaryImageUrl | mediaUrl" [alt]="name" loading="lazy" />
+      <img class="product-card__img" [class.is-loaded]="imgLoaded" (load)="imgLoaded = true" [src]="product.primaryImageUrl | mediaUrl" [alt]="name" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      <span class="product-card__aura" aria-hidden="true"></span>
     } @else {
       <div class="product-card__placeholder" aria-hidden="true"></div>
     }
 
     <div class="product-card__badges">
-      @if (product.isBestSeller) { <span class="badge badge--ember">Best seller</span> }
+      @if (product.isBestSeller) { <span class="badge badge--ember badge--pulse">{{ lang.lang() === 'ar' ? 'الأكثر مبيعاً' : 'Best seller' }}</span> }
       @if (hasDiscount) {
         <span class="badge badge--volt">
           {{ product.discountType === 'percentage' ? '-' + product.discountValue + '%' : ('common.discount' | t) }}
         </span>
       }
     </div>
+
+    <span class="product-card__cta" aria-hidden="true">
+      {{ lang.lang() === 'ar' ? 'عرض المنتج' : 'View product' }}
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
 
     <button type="button" class="product-card__wishlist" [class.is-active]="isWishlisted"
       (click)="onToggleWishlist($event)" [attr.aria-pressed]="isWishlisted" aria-label="Toggle wishlist">
