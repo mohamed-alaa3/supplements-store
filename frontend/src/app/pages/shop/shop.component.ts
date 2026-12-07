@@ -29,6 +29,7 @@ import { ToastService } from "../../core/services/toast.service";
 import { AuthService } from "../../core/services/auth.service";
 
 import { TranslatePipe } from "../../core/i18n/translate.pipe";
+import { SplitTextDirective } from "../../core/motion/split-text.directive";
 import { RevealDirective } from "../../core/motion/reveal.directive";
 import { ProductCardComponent } from "../../shared/components/product-card/product-card.component";
 import { LoadingSkeletonComponent } from "../../shared/components/loading-skeleton/loading-skeleton.component";
@@ -39,7 +40,7 @@ type AsyncState = "loading" | "success" | "empty" | "error";
 @Component({
   selector: "app-shop",
   standalone: true,
-  imports: [
+  imports: [SplitTextDirective, 
     CommonModule,
     FormsModule,
     TranslatePipe,
@@ -240,6 +241,20 @@ export class ShopComponent implements OnInit {
   toggleCategory(id: string): void {
     this.query.category = this.query.category === id ? undefined : id;
     this.query.page = 1;
+  }
+
+  /** Chip rail above the grid: toggles a category and fetches immediately. */
+  quickCategory(id: string | null): void {
+    this.query.category = id && this.query.category !== id ? id : undefined;
+    this.query.page = 1;
+    this.fetch();
+  }
+
+  /** Big page title: search term, active category, or the default. */
+  get heroTitle(): string | null {
+    if (this.query.search) return `“${this.query.search}”`;
+    const c = this.categories().find((x) => x._id === this.query.category);
+    return c ? this.categoryName(c) : null;
   }
 
   toggleBrand(id: string): void {

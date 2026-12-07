@@ -17,10 +17,12 @@ import { MediaUrlPipe } from '../../core/pipes/media-url.pipe';
 
 type AsyncState = 'loading' | 'success' | 'empty' | 'error';
 
+import { PageHeroComponent } from "../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: 'app-bundles',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, RevealDirective, LoadingSkeletonComponent, EmptyStateComponent, MediaUrlPipe],
+  imports: [PageHeroComponent, CommonModule, TranslatePipe, RevealDirective, LoadingSkeletonComponent, EmptyStateComponent, MediaUrlPipe],
   templateUrl: './bundles.component.html',
   styleUrl: './bundles.component.scss'
 })

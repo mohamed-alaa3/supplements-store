@@ -1,79 +1,75 @@
 <!-- ==========================================================================
-     HERO
+     HERO — mega type, floating product stage, scroll-scrubbed exit
 ========================================================================== -->
-
 <section class="hero" #heroSection (pointermove)="onHeroPointer($event)" (pointerleave)="resetHeroPointer()">
   <div class="hero__bg" aria-hidden="true">
-    <span class="hero__orb hero__orb--a"></span>
-    <span class="hero__orb hero__orb--b"></span>
+    <span class="hero__aurora hero__aurora--a"></span>
+    <span class="hero__aurora hero__aurora--b"></span>
     <span class="hero__grid-lines"></span>
   </div>
 
-  <div class="container hero__grid">
+  <!-- Giant outline word drifting sideways behind everything -->
+  <div class="hero__backword" #heroBackword aria-hidden="true">
+    <span>PERFORMANCE · PROTEIN · POWER · RECOVERY · </span>
+    <span>PERFORMANCE · PROTEIN · POWER · RECOVERY · </span>
+  </div>
 
-    <div class="hero__copy">
-      <span #heroEyebrow class="hero__eyebrow">
-        <span class="hero__eyebrow-dot"></span>
-        {{ lang.pick('مكملات أصلية 100% • توصيل لكل مصر', '100% authentic supplements • Delivery across Egypt') }}
+  <div class="container hero__grid">
+    <div class="hero__copy" #heroCopy>
+      <span #heroEyebrow class="eyebrow hero__eyebrow">
+        {{ lang.pick('مكملات أصلية 100% • توصيل لكل مصر', '100% authentic • Delivery across Egypt') }}
       </span>
 
-      <h1 #heroTitle class="text-display hero__title">
-        @for (line of heroLines(); track $index; let last = $last) {
-          <span class="hero__line">
+      <h1 #heroTitle class="text-mega hero__title">
+        @for (line of heroLines(); track line; let last = $last; let i = $index) {
+          <span class="hero__line" [class.hero__line--indent]="i === 1">
             <span class="hero__line-inner" [class.text-gradient]="last">{{ line }}</span>
           </span>
         }
       </h1>
 
-      <p #heroSubtitle class="text-body-lg hero__subtitle text-muted">
-        {{ 'home.heroSubtitle' | t }}
-      </p>
+      <div class="hero__bottom">
+        <p #heroSubtitle class="hero__subtitle">
+          {{ 'home.heroSubtitle' | t }}
+        </p>
 
-      <div #heroCta class="hero__cta">
-        <a routerLink="/shop" class="btn btn-primary btn-lg" appMagnetic>
-          {{ 'home.heroCta' | t }}
-          <svg class="hero__cta-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <div #heroCta class="hero__cta">
+          <a routerLink="/shop" class="btn btn-primary btn-lg" appMagnetic data-cursor="Shop">
+            {{ 'home.heroCta' | t }}
+            <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a routerLink="/bundles" class="btn btn-outline btn-lg" appMagnetic>
+            {{ 'nav.bundles' | t }}
+          </a>
+        </div>
 
-        <a routerLink="/bundles" class="btn btn-outline btn-lg" appMagnetic>
-          {{ 'nav.bundles' | t }}
-        </a>
+        <div class="hero__proof" #heroProof>
+          <div class="hero__avatars" aria-hidden="true">
+            @for (a of avatars; track a) {
+              <span [style.background]="a"></span>
+            }
+          </div>
+          <div>
+            <strong><span [appCountUp]="25000" countSuffix="+"></span></strong>
+            <small>{{ lang.pick('رياضي بيثق فينا', 'athletes trust us') }} · ★ 4.9</small>
+          </div>
+        </div>
       </div>
-
-      <dl class="hero__stats">
-        <div class="hero__stat">
-          <dt><span [appCountUp]="25000" countSuffix="+"></span></dt>
-          <dd>{{ lang.pick('عميل سعيد', 'Happy athletes') }}</dd>
-        </div>
-        <div class="hero__stat">
-          <dt><span [appCountUp]="50" countSuffix="+"></span></dt>
-          <dd>{{ lang.pick('منتج أصلي', 'Authentic products') }}</dd>
-        </div>
-        <div class="hero__stat">
-          <dt><span [appCountUp]="4.9" [countDecimals]="1" countSuffix="★"></span></dt>
-          <dd>{{ lang.pick('متوسط التقييم', 'Average rating') }}</dd>
-        </div>
-      </dl>
     </div>
 
-
     <div #heroMedia class="hero__media" aria-hidden="true">
-      <div class="hero__stage">
-        <span class="hero__blob"></span>
+      <div class="hero__stage" #heroStage>
+        <span class="hero__sun"></span>
         <span class="hero__ring hero__ring--1"></span>
         <span class="hero__ring hero__ring--2"></span>
 
         @for (p of heroProducts(); track p._id; let i = $index) {
-          <a
-            class="hero__product hero__product--{{ i + 1 }}"
-            [routerLink]="['/products', p._id]"
-            tabindex="-1"
-          >
-            <img [src]="p.primaryImageUrl | mediaUrl" [alt]="p.nameEn" referrerpolicy="no-referrer" decoding="async" />
+          <a class="hero__product hero__product--{{ i + 1 }}" [routerLink]="['/products', p._id]" tabindex="-1" data-cursor="View">
+            <img [src]="p.primaryImageUrl | mediaUrl" [alt]="p.nameEn" decoding="async" />
           </a>
         }
 
-        <div class="hero__chip hero__chip--top">
+        <div class="hero__chip hero__chip--top glass">
           <span class="hero__chip-icon">⚡</span>
           <span>
             <strong>{{ lang.pick('شحن سريع', 'Fast shipping') }}</strong>
@@ -81,610 +77,369 @@
           </span>
         </div>
 
-        <div class="hero__chip hero__chip--bottom">
+        <div class="hero__chip hero__chip--bottom glass">
           <span class="hero__chip-icon hero__chip-icon--volt">✓</span>
           <span>
             <strong>{{ lang.pick('مختبر معمليًا', 'Lab tested') }}</strong>
             <small>{{ lang.pick('أصلي ومضمون', 'Authentic & sealed') }}</small>
           </span>
         </div>
-      </div>
-    </div>
 
-  </div>
-</section>
-
-
-<!-- ==========================================================================
-     BRAND MARQUEE
-========================================================================== -->
-
-<section class="brand-marquee" aria-label="Brands">
-  <div class="marquee">
-    <div class="marquee__track">
-      @for (round of [0, 1]; track round) {
-        @for (brand of marqueeBrands; track brand) {
-          <span class="brand-marquee__item" [attr.aria-hidden]="round === 1 ? 'true' : null">
-            <span class="brand-marquee__star">✦</span>{{ brand }}
-          </span>
-        }
-      }
-    </div>
-  </div>
-</section>
-
-
-<!-- ==========================================================================
-     BANNERS
-========================================================================== -->
-
-<section class="container hero-banners-section">
-
-  @switch (bannerState()) {
-
-    @case ('loading') {
-
-      <app-loading-skeleton
-        variant="block"
-        height="280px"
-      ></app-loading-skeleton>
-
-    }
-
-    @case ('error') {
-
-      <app-empty-state
-        kind="error"
-        [title]="'common.errorTitle' | t"
-        [body]="'common.errorBody' | t"
-      >
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="retryBanners()"
-        >
-          {{ 'common.retry' | t }}
-        </button>
-      </app-empty-state>
-
-    }
-
-    @case ('success') {
-
-      <div class="hero-banners">
-
-        <div
-          #bannerSwiperEl
-          class="swiper hero-banners__swiper"
-        >
-
-          <div class="swiper-wrapper">
-
-            @for (
-              banner of banners();
-              track banner._id
-            ) {
-
-              <div class="swiper-slide hero-banner-slide">
-
-                <a
-                  [href]="banner.linkUrl || null"
-                  class="hero-banner-slide__link"
-                  [attr.aria-label]="bannerTitle(banner)"
-                >
-
-                  <img
-                    [src]="banner.imageUrl | mediaUrl"
-                    [alt]="bannerTitle(banner)"
-                    loading="lazy"
-                    decoding="async"
-                  />
-
-                  <div class="hero-banner-slide__copy">
-
-                    <h3 class="text-h2">
-                      {{ bannerTitle(banner) }}
-                    </h3>
-
-                    @if (bannerSubtitle(banner)) {
-
-                      <p>
-                        {{ bannerSubtitle(banner) }}
-                      </p>
-
-                    }
-
-                  </div>
-
-                </a>
-
-              </div>
-
-            }
-
-          </div>
-
-
-          <!-- Pagination -->
-
-          <div
-            class="hero-banners__pagination"
-            aria-label="Banner pagination"
-          ></div>
-
-
-          <!-- Navigation -->
-
-          <button
-            type="button"
-            class="hero-banners__prev"
-            aria-label="Previous banner"
-          >
-            ‹
-          </button>
-
-          <button
-            type="button"
-            class="hero-banners__next"
-            aria-label="Next banner"
-          >
-            ›
-          </button>
-
+        <div class="hero__badge-spin">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="heroCircle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text><textPath href="#heroCircle">AUTHENTIC • LAB TESTED • FAST DELIVERY • </textPath></text>
+          </svg>
+          <span>★</span>
         </div>
-
       </div>
+    </div>
+  </div>
 
-    }
-
-  }
-
+  <a class="hero__scroll" href="#home-manifesto" (click)="$event.preventDefault(); scrollToManifesto()" aria-label="Scroll">
+    <span class="hero__scroll-line"></span>
+    <span>{{ lang.pick('اسحب', 'Scroll') }}</span>
+  </a>
 </section>
 
 
 <!-- ==========================================================================
-     CATEGORIES
+     TICKER — two counter-rotating bands
 ========================================================================== -->
+<section class="ticker" aria-label="Brands">
+  <div class="ticker__band ticker__band--blaze">
+    <div class="marquee">
+      <div class="marquee__track ticker__track">
+        @for (round of [0, 1]; track round) {
+          @for (brand of marqueeBrands; track brand) {
+            <span class="ticker__item" [attr.aria-hidden]="round === 1 ? 'true' : null">{{ brand }}<span class="ticker__star">✦</span></span>
+          }
+        }
+      </div>
+    </div>
+  </div>
+  <div class="ticker__band ticker__band--dark" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee__track ticker__track ticker__track--reverse">
+        @for (round of [0, 1]; track round) {
+          @for (word of tickerWords(); track word) {
+            <span class="ticker__item">{{ word }}<span class="ticker__star">●</span></span>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>
 
-<section
-  class="container section"
-  appReveal
->
 
-  <app-section-header
-    [title]="'home.categoriesTitle' | t"
-    seeAllLink="/shop"
-  ></app-section-header>
+<!-- ==========================================================================
+     MANIFESTO — words light up as you scroll
+========================================================================== -->
+<section class="container manifesto" id="home-manifesto" #manifesto>
+  <span class="eyebrow">{{ lang.pick('ليه سبلينا', 'Why Supplena') }}</span>
+  <p class="manifesto__text" [appScrollHighlight]="manifestoText()"></p>
+
+  <dl class="manifesto__stats">
+    <div class="manifesto__stat" appReveal [revealDelay]="0">
+      <dt><span [appCountUp]="41" countSuffix="+"></span></dt>
+      <dd>{{ lang.pick('منتج أصلي من أكبر البراندات', 'authentic products from top brands') }}</dd>
+    </div>
+    <div class="manifesto__stat" appReveal [revealDelay]="0.1">
+      <dt><span [appCountUp]="48" countSuffix="h"></span></dt>
+      <dd>{{ lang.pick('أقصى وقت توصيل لكل المحافظات', 'max delivery time nationwide') }}</dd>
+    </div>
+    <div class="manifesto__stat" appReveal [revealDelay]="0.2">
+      <dt><span [appCountUp]="4.9" [countDecimals]="1" countSuffix="★"></span></dt>
+      <dd>{{ lang.pick('متوسط تقييم العملاء', 'average customer rating') }}</dd>
+    </div>
+  </dl>
+</section>
 
 
-  @switch (categoriesState()) {
+<!-- ==========================================================================
+     CATEGORIES — pinned horizontal scroll (desktop), swipe rail (mobile)
+========================================================================== -->
+<section class="goals" #goalsSection>
+  <div class="goals__pin" #goalsPin>
+    <div class="container goals__head">
+      <app-section-header
+        [eyebrow]="lang.pick('01 — تسوّق حسب هدفك', '01 — Shop by goal')"
+        [title]="'home.categoriesTitle' | t"
+        seeAllLink="/shop"
+      ></app-section-header>
+    </div>
 
+    @switch (categoriesState()) {
+      @case ('loading') {
+        <div class="container goals__skeleton">
+          <app-loading-skeleton variant="block" height="380px" [count]="3"></app-loading-skeleton>
+        </div>
+      }
+      @case ('error') {
+        <div class="container">
+          <app-empty-state kind="error" [title]="'common.errorTitle' | t" [body]="'common.errorBody' | t">
+            <button type="button" class="btn btn-outline" (click)="retryCategories()">{{ 'common.retry' | t }}</button>
+          </app-empty-state>
+        </div>
+      }
+      @case ('empty') {
+        <div class="container">
+          <app-empty-state kind="empty" [title]="'common.noResultsTitle' | t" [body]="'common.noResultsBody' | t"></app-empty-state>
+        </div>
+      }
+      @case ('success') {
+        <div class="goals__viewport">
+          <div class="goals__track" #goalsTrack>
+            @for (category of categories(); track category._id; let i = $index) {
+              <a [routerLink]="['/category', category.slug]" class="goal-card" data-cursor="Explore">
+                <div class="goal-card__media">
+                  @if (category.imageUrl) {
+                    <img [src]="category.imageUrl | mediaUrl" [alt]="categoryName(category)" loading="lazy" decoding="async" />
+                  }
+                </div>
+                <div class="goal-card__shade"></div>
+                <span class="goal-card__index">{{ (i + 1) < 10 ? '0' + (i + 1) : (i + 1) }}</span>
+                <div class="goal-card__copy">
+                  <h3>{{ categoryName(category) }}</h3>
+                  <span class="goal-card__go">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                </div>
+              </a>
+            }
+            <a routerLink="/shop" class="goal-card goal-card--all" data-cursor="Shop">
+              <span class="goal-card__all-text">{{ 'nav.shop' | t }}</span>
+              <span class="goal-card__go goal-card__go--lg">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="container goals__progress" aria-hidden="true"><span #goalsProgress></span></div>
+      }
+    }
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     PRODUCTS — tabbed (featured / best sellers)
+========================================================================== -->
+<section class="container section products-section">
+  <div class="products-section__head">
+    <app-section-header
+      [eyebrow]="lang.pick('02 — المنتجات', '02 — The lineup')"
+      [title]="activeTab() === 'featured' ? ('home.featured' | t) : ('home.bestSellers' | t)"
+      seeAllLink="/shop"
+    ></app-section-header>
+
+    <div class="tabs" role="tablist">
+      <span class="tabs__indicator" [class.is-second]="activeTab() === 'best'"></span>
+      <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'featured'" [class.is-active]="activeTab() === 'featured'" (click)="activeTab.set('featured')">
+        {{ lang.pick('مميز', 'Featured') }}
+      </button>
+      <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'best'" [class.is-active]="activeTab() === 'best'" (click)="activeTab.set('best')">
+        {{ lang.pick('الأكثر مبيعًا', 'Best sellers') }}
+      </button>
+    </div>
+  </div>
+
+  @switch (activeState()) {
     @case ('loading') {
-
-      <app-loading-skeleton
-        variant="card"
-        [count]="6"
-      ></app-loading-skeleton>
-
+      <app-loading-skeleton variant="card" [count]="8"></app-loading-skeleton>
     }
-
-
     @case ('error') {
-
-      <app-empty-state
-        kind="error"
-        [title]="'common.errorTitle' | t"
-        [body]="'common.errorBody' | t"
-      >
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="retryCategories()"
-        >
-          {{ 'common.retry' | t }}
-        </button>
+      <app-empty-state kind="error" [title]="'common.errorTitle' | t" [body]="'common.errorBody' | t">
+        <button type="button" class="btn btn-outline" (click)="activeTab() === 'featured' ? retryFeatured() : retryBestSellers()">{{ 'common.retry' | t }}</button>
       </app-empty-state>
-
     }
-
-
     @case ('empty') {
-
-      <app-empty-state
-        [title]="'common.noResultsTitle' | t"
-        [body]="'common.noResultsBody' | t"
-      ></app-empty-state>
-
+      <app-empty-state kind="empty" [title]="'common.noResultsTitle' | t" [body]="'common.noResultsBody' | t"></app-empty-state>
     }
-
-
     @case ('success') {
+      @for (tab of [activeTab()]; track tab) {
+        <div class="product-grid" appReveal [revealStagger]="0.07" revealFrom="up">
+          @for (product of activeProducts(); track product._id) {
+            <app-product-card
+              [product]="product"
+              [isWishlisted]="isWishlisted(product._id)"
+              (toggleWishlist)="onToggleWishlist($event)"
+            ></app-product-card>
+          }
+        </div>
+      }
+    }
+  }
+</section>
 
-      <div class="category-grid">
 
-        @for (
-          category of categories();
-          track category._id;
-          let i = $index
-        ) {
-
-          <a
-            [routerLink]="['/category', category.slug]"
-            class="category-card"
-            appReveal
-            revealFrom="zoom"
-            [revealDelay]="i * 0.05"
-          >
-
-            <div class="category-card__media">
-
-              @if (category.imageUrl) {
-
-                <img
-                  [src]="category.imageUrl | mediaUrl"
-                  [alt]="categoryName(category)"
-                  loading="lazy"
-                  decoding="async"
-                />
-
+<!-- ==========================================================================
+     BANNERS — cinematic slider that un-clips as it scrolls in
+========================================================================== -->
+@if (bannerState() !== 'empty') {
+  <section class="banners-section" #bannersSection>
+    @switch (bannerState()) {
+      @case ('loading') {
+        <div class="container"><app-loading-skeleton variant="block" height="460px"></app-loading-skeleton></div>
+      }
+      @case ('error') {
+        <div class="container">
+          <app-empty-state kind="error" [title]="'common.errorTitle' | t" [body]="'common.errorBody' | t">
+            <button type="button" class="btn btn-outline" (click)="retryBanners()">{{ 'common.retry' | t }}</button>
+          </app-empty-state>
+        </div>
+      }
+      @case ('success') {
+        <div class="hero-banners" #bannersFrame>
+          <div #bannerSwiperEl class="swiper hero-banners__swiper">
+            <div class="swiper-wrapper">
+              @for (banner of banners(); track banner._id) {
+                <div class="swiper-slide hero-banner-slide">
+                  <a [href]="banner.linkUrl || null" class="hero-banner-slide__link" [attr.aria-label]="bannerTitle(banner)" data-cursor="Open">
+                    <img [src]="banner.imageUrl | mediaUrl" [alt]="bannerTitle(banner)" loading="lazy" decoding="async" />
+                    <div class="hero-banner-slide__copy">
+                      <span class="eyebrow hero-banner-slide__eyebrow">{{ lang.pick('عرض حصري', 'Exclusive drop') }}</span>
+                      <h3>{{ bannerTitle(banner) }}</h3>
+                      @if (bannerSubtitle(banner)) {
+                        <p>{{ bannerSubtitle(banner) }}</p>
+                      }
+                    </div>
+                  </a>
+                </div>
               }
-
             </div>
-
-            <span class="category-card__name">
-              {{ categoryName(category) }}
-            </span>
-
-          </a>
-
-        }
-
-      </div>
-
+            <div class="hero-banners__controls">
+              <button type="button" class="hero-banners__prev" aria-label="Previous">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="hero-banners__pagination"></div>
+              <button type="button" class="hero-banners__next" aria-label="Next">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
     }
-
-  }
-
-</section>
+  </section>
+}
 
 
 <!-- ==========================================================================
-     FEATURED PRODUCTS
+     WHY US — bento grid
 ========================================================================== -->
-
-<section
-  class="container section"
-  appReveal
->
-
+<section class="container section bento-section">
   <app-section-header
-    [title]="'home.featured' | t"
-    seeAllLink="/shop"
+    [eyebrow]="lang.pick('03 — ليه تشتري مننا', '03 — Why us')"
+    [title]="lang.pick('اتعمل للي بيتمرن بجد', 'Built for people who actually train')"
   ></app-section-header>
 
-
-  @switch (featuredState()) {
-
-    @case ('loading') {
-
-      <app-loading-skeleton
-        variant="card"
-        [count]="4"
-      ></app-loading-skeleton>
-
-    }
-
-
-    @case ('error') {
-
-      <app-empty-state
-        kind="error"
-        [title]="'common.errorTitle' | t"
-        [body]="'common.errorBody' | t"
-      >
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="retryFeatured()"
-        >
-          {{ 'common.retry' | t }}
-        </button>
-      </app-empty-state>
-
-    }
-
-
-    @case ('empty') {
-
-      <app-empty-state
-        [title]="'common.noResultsTitle' | t"
-        [body]="'common.noResultsBody' | t"
-      ></app-empty-state>
-
-    }
-
-
-    @case ('success') {
-
-      <div class="product-grid">
-
-        @for (
-          product of featured();
-          track product._id;
-          let i = $index
-        ) {
-
-          <div
-            appReveal
-            revealFrom="up"
-            [revealDelay]="(i % 4) * 0.06"
-          >
-
-            <app-product-card
-              [product]="product"
-              [isWishlisted]="isWishlisted(product._id)"
-              (toggleWishlist)="onToggleWishlist($event)"
-            ></app-product-card>
-
-          </div>
-
-        }
-
+  <div class="bento">
+    <article class="bento__tile bento__tile--hero spotlight" appSpotlight appReveal revealFrom="zoom">
+      <div class="bento__hero-copy">
+        <span class="bento__icon">{{ features[0].icon }}</span>
+        <h3>{{ lang.pick(features[0].titleAr, features[0].titleEn) }}</h3>
+        <p>{{ lang.pick(features[0].bodyAr, features[0].bodyEn) }}</p>
       </div>
-
-    }
-
-  }
-
-</section>
-
-
-<!-- ==========================================================================
-     BEST SELLERS
-========================================================================== -->
-
-<section
-  class="container section"
-  appReveal
->
-
-  <app-section-header
-    [title]="'home.bestSellers' | t"
-    seeAllLink="/shop"
-  ></app-section-header>
-
-
-  @switch (bestSellersState()) {
-
-    @case ('loading') {
-
-      <app-loading-skeleton
-        variant="card"
-        [count]="4"
-      ></app-loading-skeleton>
-
-    }
-
-
-    @case ('error') {
-
-      <app-empty-state
-        kind="error"
-        [title]="'common.errorTitle' | t"
-        [body]="'common.errorBody' | t"
-      >
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="retryBestSellers()"
-        >
-          {{ 'common.retry' | t }}
-        </button>
-      </app-empty-state>
-
-    }
-
-
-    @case ('empty') {
-
-      <app-empty-state
-        [title]="'common.noResultsTitle' | t"
-        [body]="'common.noResultsBody' | t"
-      ></app-empty-state>
-
-    }
-
-
-    @case ('success') {
-
-      <div class="product-grid">
-
-        @for (
-          product of bestSellers();
-          track product._id;
-          let i = $index
-        ) {
-
-          <div
-            appReveal
-            revealFrom="flip"
-            [revealDelay]="(i % 4) * 0.06"
-          >
-
-            <app-product-card
-              [product]="product"
-              [isWishlisted]="isWishlisted(product._id)"
-              (toggleWishlist)="onToggleWishlist($event)"
-            ></app-product-card>
-
-          </div>
-
+      <div class="bento__hero-media" aria-hidden="true">
+        @for (p of heroProducts(); track p._id; let i = $index) {
+          <img [src]="p.primaryImageUrl | mediaUrl" alt="" class="bento__float bento__float--{{ i + 1 }}" loading="lazy" />
         }
-
       </div>
+    </article>
 
-    }
-
-  }
-
-</section>
-
-
-<!-- ==========================================================================
-     WHY US
-========================================================================== -->
-
-<section class="container section why">
-  <div class="why__grid" appReveal [revealStagger]="0.1" revealFrom="up">
-    @for (f of features; track f.icon) {
-      <article class="why-card" appTilt [tiltMax]="10">
-        <span class="tilt-glare" aria-hidden="true"></span>
-        <span class="why-card__icon">{{ f.icon }}</span>
-        <h3 class="why-card__title">{{ lang.pick(f.titleAr, f.titleEn) }}</h3>
-        <p class="why-card__body text-muted">{{ lang.pick(f.bodyAr, f.bodyEn) }}</p>
+    @for (f of features.slice(1); track f.titleEn; let i = $index) {
+      <article class="bento__tile spotlight" appSpotlight appReveal revealFrom="up" [revealDelay]="0.08 * (i + 1)">
+        <span class="bento__icon">{{ f.icon }}</span>
+        <h3>{{ lang.pick(f.titleAr, f.titleEn) }}</h3>
+        <p>{{ lang.pick(f.bodyAr, f.bodyEn) }}</p>
       </article>
     }
+
+    <article class="bento__tile bento__tile--stat" appReveal revealFrom="up" [revealDelay]="0.3">
+      <span class="bento__stat"><span [appCountUp]="98" countSuffix="%"></span></span>
+      <p>{{ lang.pick('من عملائنا رجعوا يطلبوا تاني', 'of customers come back for a second order') }}</p>
+      <div class="bento__bars" aria-hidden="true">
+        @for (h of [38, 52, 46, 70, 64, 88, 96]; track $index) {
+          <span [style.--h]="h + '%'" [style.--i]="$index"></span>
+        }
+      </div>
+    </article>
   </div>
 </section>
 
 
 <!-- ==========================================================================
-     BUNDLES
+     BUNDLES — sticky stacking cards
 ========================================================================== -->
-
-<section
-  class="container section section--bundles"
-  appReveal
->
-
+<section class="container section stack-section">
   <app-section-header
+    [eyebrow]="lang.pick('04 — الباقات', '04 — Bundles')"
     [title]="'home.bundlesTitle' | t"
     seeAllLink="/bundles"
   ></app-section-header>
 
-
   @switch (bundlesState()) {
-
     @case ('loading') {
-
-      <app-loading-skeleton
-        variant="card"
-        [count]="3"
-      ></app-loading-skeleton>
-
+      <app-loading-skeleton variant="block" height="420px"></app-loading-skeleton>
     }
-
-
     @case ('error') {
-
-      <app-empty-state
-        kind="error"
-        [title]="'common.errorTitle' | t"
-        [body]="'common.errorBody' | t"
-      >
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="retryBundles()"
-        >
-          {{ 'common.retry' | t }}
-        </button>
+      <app-empty-state kind="error" [title]="'common.errorTitle' | t" [body]="'common.errorBody' | t">
+        <button type="button" class="btn btn-outline" (click)="retryBundles()">{{ 'common.retry' | t }}</button>
       </app-empty-state>
-
     }
-
-
     @case ('empty') {
-
-      <app-empty-state
-        [title]="'common.noResultsTitle' | t"
-        [body]="'common.noResultsBody' | t"
-      ></app-empty-state>
-
+      <app-empty-state kind="empty" [title]="'common.noResultsTitle' | t" [body]="'common.noResultsBody' | t"></app-empty-state>
     }
-
-
     @case ('success') {
-
-      <div class="bundle-grid">
-
-        @for (
-          bundle of bundles();
-          track bundle._id;
-          let i = $index
-        ) {
-
-          <a
-            [routerLink]="['/bundles']"
-            class="bundle-card"
-            appReveal
-            revealFrom="blur"
-            [revealDelay]="i * 0.08"
-          >
-
-            <div class="bundle-card__media">
-
-              @if (bundle.imageUrl) {
-
-                <img
-                  [src]="bundle.imageUrl | mediaUrl"
-                  [alt]="bundleName(bundle)"
-                  loading="lazy"
-                  decoding="async"
-                />
-
-              }
-
-
-              @if (bundle.discountValue) {
-
-                <span class="badge badge--volt bundle-card__badge">
-                  {{
-                    bundle.discountType === 'percentage'
-                      ? '-' + bundle.discountValue + '%'
-                      : ('common.discount' | t)
-                  }}
-                </span>
-
-              }
-
+      <div class="stack" #stack>
+        @for (bundle of bundles(); track bundle._id; let i = $index) {
+          <a [routerLink]="['/bundles']" class="stack-card" [style.--i]="i" data-cursor="View">
+            <div class="stack-card__copy">
+              <span class="stack-card__num">0{{ i + 1 }} / 0{{ bundles().length }}</span>
+              <h3>{{ bundleName(bundle) }}</h3>
+              <p>{{ lang.pick('باقة متكاملة مختارة بعناية لهدفك — وفّر أكتر لما تشتريهم مع بعض.', 'A curated stack built around one goal — save more when you buy them together.') }}</p>
+              <div class="stack-card__meta">
+                @if (bundle.discountValue) {
+                  <span class="stack-card__save">
+                    {{ bundle.discountType === 'percentage' ? lang.pick('وفّر ', 'Save ') + bundle.discountValue + '%' : ('common.discount' | t) }}
+                  </span>
+                }
+                <span class="stack-card__cta">{{ lang.pick('شوف الباقة', 'View bundle') }} <span class="btn__arrow">→</span></span>
+              </div>
             </div>
-
-            <p class="bundle-card__name">
-              {{ bundleName(bundle) }}
-            </p>
-
+            <div class="stack-card__media">
+              @if (bundle.imageUrl) {
+                <img [src]="bundle.imageUrl | mediaUrl" [alt]="bundleName(bundle)" loading="lazy" decoding="async" />
+              }
+            </div>
           </a>
-
         }
-
       </div>
-
     }
-
   }
-
 </section>
 
 
 <!-- ==========================================================================
-     CTA BAND
+     COUPON TICKET
 ========================================================================== -->
-
 <section class="container section">
-  <div class="cta-band" appReveal revealFrom="zoom">
-    <span class="cta-band__shape cta-band__shape--1" appParallax [parallaxSpeed]="0.12" aria-hidden="true"></span>
-    <span class="cta-band__shape cta-band__shape--2" appParallax [parallaxSpeed]="-0.1" aria-hidden="true"></span>
-    <div class="cta-band__copy">
-      <p class="cta-band__eyebrow">{{ lang.pick('عرض لفترة محدودة', 'Limited-time offer') }}</p>
-      <h2 class="text-h1">{{ lang.pick('خصم 10% على أول طلب', '10% off your first order') }}</h2>
-      <p class="cta-band__code">
-        {{ lang.pick('استخدم الكود', 'Use code') }}
-        <span class="ltr-token cta-band__chip">WELCOME10</span>
-      </p>
+  <div class="ticket" #ticket>
+    <div class="ticket__glow" aria-hidden="true"></div>
+    <div class="ticket__main">
+      <span class="eyebrow ticket__eyebrow">{{ lang.pick('عرض لفترة محدودة', 'Limited-time offer') }}</span>
+      <h2 class="ticket__title" [appSplitText]="lang.pick('خصم 10% على أول طلب', '10% off your first order')"></h2>
+      <a routerLink="/shop" class="btn btn-dark btn-lg" appMagnetic [magneticStrength]="0.35">
+        {{ 'home.heroCta' | t }} <span class="btn__arrow">→</span>
+      </a>
     </div>
-    <a routerLink="/shop" class="btn btn-lg cta-band__btn" appMagnetic [magneticStrength]="0.4">
-      {{ 'home.heroCta' | t }}
-    </a>
+    <div class="ticket__stub">
+      <span class="ticket__stub-label">{{ lang.pick('الكود', 'Code') }}</span>
+      <button type="button" class="ticket__code ltr-token" (click)="copyCode()" [class.is-copied]="codeCopied()">
+        {{ codeCopied() ? lang.pick('اتنسخ ✓', 'Copied ✓') : 'WELCOME10' }}
+      </button>
+      <span class="ticket__stub-hint">{{ lang.pick('اضغط للنسخ', 'Tap to copy') }}</span>
+    </div>
   </div>
 </section>

@@ -18,10 +18,12 @@ import { EmptyStateComponent } from "../../../shared/components/empty-state/empt
 import { MediaUrlPipe } from "../../../core/pipes/media-url.pipe";
 import { Router } from "@angular/router";
 import { VariantManagerComponent } from "../../../shared/components/variant-manager/variant-manager.component";
+import { AdminShellComponent } from "../../../shared/components/admin-shell/admin-shell.component";
+
 @Component({
   selector: "app-admin-products",
   standalone: true,
-  imports: [
+  imports: [AdminShellComponent, 
     CommonModule,
     FormsModule,
     LoadingSkeletonComponent,

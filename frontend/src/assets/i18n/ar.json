@@ -16,7 +16,9 @@
     "sellerDashboard": "لوحة البائع",
     "adminDashboard": "لوحة الإدارة",
     "faq": "الأسئلة الشائعة",
-    "menu": "القائمة"
+    "menu": "القائمة",
+    "searchPlaceholder": "ابحث عن واي، كرياتين، براندات…",
+    "popular": "الأكثر بحثًا"
   },
   "footer": {
     "tagline": "زوّد تدريبك بتركيبات مصممة للأداء.",
@@ -25,7 +27,12 @@
     "support": "الدعم",
     "newsletterTitle": "احصل على خصم 10% على طلبك الأول",
     "newsletterCta": "اشترك",
-    "rights": "جميع الحقوق محفوظة."
+    "rights": "جميع الحقوق محفوظة.",
+    "ctaEyebrow": "جاهز وقت ما تحب",
+    "ctaTitle": "زوّد رقمك الجاي.",
+    "ctaButton": "ابدأ التسوق",
+    "newsletterNote": "عروض ومنتجات جديدة ونصايح مدربين. من غير إزعاج.",
+    "made": "معمول للرياضيين في مصر"
   },
   "common": {
     "loading": "جارٍ التحميل…",
@@ -80,7 +87,9 @@
     "rating": "التقييم الأدنى",
     "inStockOnly": "المتوفر فقط",
     "clearFilters": "مسح الفلاتر",
-    "resultsCount": "{count} منتج"
+    "resultsCount": "{count} منتج",
+    "products": "منتج",
+    "all": "الكل"
   },
   "product": {
     "selectFlavor": "النكهة",
@@ -93,7 +102,14 @@
     "description": "الوصف",
     "writeReview": "أضف تقييمًا",
     "noReviews": "لا توجد تقييمات بعد — كن أول من يقيّم.",
-    "scoops": "عدد السكوب"
+    "scoops": "عدد السكوب",
+    "authentic": "أصلي 100%",
+    "trustShipping": "توصيل سريع",
+    "trustShippingSub": "خلال 2–4 أيام لكل المحافظات",
+    "trustCod": "الدفع عند الاستلام",
+    "trustCodSub": "ادفع لما يوصلك",
+    "trustAuthentic": "منتجات أصلية",
+    "trustAuthenticSub": "من الموزعين المعتمدين"
   },
   "cart": {
     "title": "سلتك",
@@ -101,87 +117,72 @@
     "emptyBody": "تصفّح المتجر وأضف ما يناسب أهدافك.",
     "couponCode": "كود الخصم",
     "applyCoupon": "تطبيق",
-    "checkout": "إتمام الشراء"
+    "checkout": "إتمام الشراء",
+    "freeShippingUnlocked": "مبروك! الشحن عليك مجاني",
+    "freeShippingLeft": "ضيف {amount} ج.م كمان وخد الشحن مجاناً"
   },
   "auth": {
-  "loginTitle": "أهلاً بعودتك",
-  "registerTitle": "أنشئ حسابك",
-  "fullName": "الاسم الكامل",
-  "email": "البريد الإلكتروني",
-  "phone": "رقم الهاتف",
-  "password": "كلمة المرور",
-
-  "loginCta": "تسجيل الدخول",
-  "registerCta": "إنشاء الحساب",
-
-  "noAccount": "ليس لديك حساب؟",
-  "haveAccount": "لديك حساب بالفعل؟",
-
-  "signUp": "أنشئ حسابًا",
-  "signIn": "سجّل الدخول",
-
-  "forgotPassword": "هل نسيت كلمة المرور؟",
-  "forgotPasswordTitle": "هل نسيت كلمة المرور؟",
-  "forgotPasswordDescription": "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.",
-  "emailPlaceholder": "you@example.com",
-  "invalidEmail": "من فضلك أدخل بريدًا إلكترونيًا صحيحًا.",
-  "sendResetLink": "إرسال رابط إعادة التعيين",
-"sendResetCode": "إرسال رمز إعادة التعيين",
-  "backToLogin": "العودة لتسجيل الدخول",
-
-  "rememberPassword": "تذكرت كلمة المرور؟",
-
-  "checkYourEmail": "تحقق من بريدك الإلكتروني",
-  "resetEmailSent": "إذا كان هناك حساب مرتبط بهذا البريد، فقد أرسلنا رابط إعادة تعيين كلمة المرور إلى:",
-  "resetEmailHint": "رابط إعادة التعيين صالح لمدة 30 دقيقة.",
-
-  "resetPasswordTitle": "إعادة تعيين كلمة المرور",
-  "newPassword": "كلمة المرور الجديدة",
-  "confirmPassword": "تأكيد كلمة المرور",
-  "passwordMinLength": "يجب أن تكون كلمة المرور 8 أحرف على الأقل.",
-  "confirmPasswordRequired": "من فضلك أكد كلمة المرور.",
-  "backToForgotPassword": "العودة إلى إعادة تعيين كلمة المرور",
-  "verifyResetOtpTitle": "تأكيد رمز إعادة التعيين",
-  "verifyResetOtpDescription": "أدخل الرمز المكون من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني.",
-  "verificationCode": "رمز التحقق",
-  "otpPlaceholder": "أدخل الرمز المكون من 6 أرقام",
-  "otpSixDigits": "أدخل رمز التحقق المكون من 6 أرقام المرسل إلى بريدك الإلكتروني.",
-  "invalidOtp": "من فضلك أدخل رمز تحقق صحيحًا مكونًا من 6 أرقام.",
-  "verifyCode": "تأكيد الرمز",
-  "didntReceiveCode": "لم يصلك الرمز؟",
-  "resendAvailableIn": "يمكنك إعادة إرسال الرمز خلال",
-  "resendCode": "إعادة إرسال الرمز",
- 
- 
-  
-  "resetPasswordDescription": "اختر كلمة مرور جديدة لحسابك.",
-
-  "newPasswordPlaceholder": "أدخل كلمة المرور الجديدة",
-
-  "confirmPasswordPlaceholder": "أكد كلمة المرور الجديدة",
- 
-
-  "showPassword": "إظهار كلمة المرور",
-  "hidePassword": "إخفاء كلمة المرور",
-
-  "resetPasswordCta": "إعادة تعيين كلمة المرور",
-
-  "passwordResetSuccess": "تم تغيير كلمة المرور بنجاح",
-  "passwordResetSuccessDescription": "تم تغيير كلمة المرور. يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.",
-
-  "verify": {
-    "title": "تأكيد بريدك الإلكتروني",
-    "subtitle": "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني.",
-    "success": "تم تأكيد البريد الإلكتروني بنجاح!",
-    "codePlaceholder": "أدخل الرمز المكون من 6 أرقام",
-    "loading": "جاري التحقق...",
-    "submit": "تأكيد البريد الإلكتروني",
-    "resendIn": "إعادة الإرسال خلال",
-    "resend": "إعادة إرسال الرمز",
-    "doNotShare": "لا تشارك رمز التحقق مع أي شخص أبدًا.",
-    "codeSent": "تم إرسال رمز تحقق جديد."
-  }
-},
+    "loginTitle": "أهلاً بعودتك",
+    "registerTitle": "أنشئ حسابك",
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "password": "كلمة المرور",
+    "loginCta": "تسجيل الدخول",
+    "registerCta": "إنشاء الحساب",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "signUp": "أنشئ حسابًا",
+    "signIn": "سجّل الدخول",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "forgotPasswordTitle": "هل نسيت كلمة المرور؟",
+    "forgotPasswordDescription": "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.",
+    "emailPlaceholder": "you@example.com",
+    "invalidEmail": "من فضلك أدخل بريدًا إلكترونيًا صحيحًا.",
+    "sendResetLink": "إرسال رابط إعادة التعيين",
+    "sendResetCode": "إرسال رمز إعادة التعيين",
+    "backToLogin": "العودة لتسجيل الدخول",
+    "rememberPassword": "تذكرت كلمة المرور؟",
+    "checkYourEmail": "تحقق من بريدك الإلكتروني",
+    "resetEmailSent": "إذا كان هناك حساب مرتبط بهذا البريد، فقد أرسلنا رابط إعادة تعيين كلمة المرور إلى:",
+    "resetEmailHint": "رابط إعادة التعيين صالح لمدة 30 دقيقة.",
+    "resetPasswordTitle": "إعادة تعيين كلمة المرور",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "passwordMinLength": "يجب أن تكون كلمة المرور 8 أحرف على الأقل.",
+    "confirmPasswordRequired": "من فضلك أكد كلمة المرور.",
+    "backToForgotPassword": "العودة إلى إعادة تعيين كلمة المرور",
+    "verifyResetOtpTitle": "تأكيد رمز إعادة التعيين",
+    "verifyResetOtpDescription": "أدخل الرمز المكون من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني.",
+    "verificationCode": "رمز التحقق",
+    "otpPlaceholder": "أدخل الرمز المكون من 6 أرقام",
+    "otpSixDigits": "أدخل رمز التحقق المكون من 6 أرقام المرسل إلى بريدك الإلكتروني.",
+    "invalidOtp": "من فضلك أدخل رمز تحقق صحيحًا مكونًا من 6 أرقام.",
+    "verifyCode": "تأكيد الرمز",
+    "didntReceiveCode": "لم يصلك الرمز؟",
+    "resendAvailableIn": "يمكنك إعادة إرسال الرمز خلال",
+    "resendCode": "إعادة إرسال الرمز",
+    "resetPasswordDescription": "اختر كلمة مرور جديدة لحسابك.",
+    "newPasswordPlaceholder": "أدخل كلمة المرور الجديدة",
+    "confirmPasswordPlaceholder": "أكد كلمة المرور الجديدة",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "resetPasswordCta": "إعادة تعيين كلمة المرور",
+    "passwordResetSuccess": "تم تغيير كلمة المرور بنجاح",
+    "passwordResetSuccessDescription": "تم تغيير كلمة المرور. يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.",
+    "verify": {
+      "title": "تأكيد بريدك الإلكتروني",
+      "subtitle": "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني.",
+      "success": "تم تأكيد البريد الإلكتروني بنجاح!",
+      "codePlaceholder": "أدخل الرمز المكون من 6 أرقام",
+      "loading": "جاري التحقق...",
+      "submit": "تأكيد البريد الإلكتروني",
+      "resendIn": "إعادة الإرسال خلال",
+      "resend": "إعادة إرسال الرمز",
+      "doNotShare": "لا تشارك رمز التحقق مع أي شخص أبدًا.",
+      "codeSent": "تم إرسال رمز تحقق جديد."
+    }
+  },
   "checkout": {
     "title": "إتمام الشراء",
     "contact": "بيانات التواصل",

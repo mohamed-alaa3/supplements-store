@@ -1,5 +1,5 @@
 <div class="container builder-page">
-  <h1 class="text-h1">{{ 'nav.bundleBuilder' | t }}</h1>
+  <app-page-hero [title]="'nav.bundleBuilder' | t" [eyebrow]="lang.pick('ابني باقتك', 'Build your stack')"></app-page-hero>
 
   @switch (state()) {
     @case ('loading') { <app-loading-skeleton variant="block" height="320px"></app-loading-skeleton> }

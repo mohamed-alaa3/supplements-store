@@ -17,8 +17,9 @@
   (keydown.escape)="close()">
 
   <header class="drawer-panel__header">
-    <h2 class="text-h3">
+    <h2 class="drawer-panel__title">
       {{ 'cart.title' | t }}
+      <span class="drawer-panel__count">{{ cart.itemCount() }}</span>
     </h2>
 
     <button
@@ -46,6 +47,9 @@
   @if ((cart.cart()?.items?.length ?? 0) === 0) {
 
     <div class="drawer-panel__empty">
+      <div class="drawer-panel__empty-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </div>
 
       <p class="text-h3">
         {{ 'cart.empty' | t }}
@@ -68,11 +72,20 @@
 
   } @else {
 
-    <ul class="drawer-panel__items">
+    <div class="drawer-ship">
+      @if ((cart.cart()?.subtotal ?? 0) >= freeShipping) {
+        <p>🎉 {{ 'cart.freeShippingUnlocked' | t }}</p>
+      } @else {
+        <p>{{ 'cart.freeShippingLeft' | t: { amount: shipRemaining() } }}</p>
+      }
+      <div class="drawer-ship__bar"><span [style.transform]="'scaleX(' + shipProgress() + ')'"></span></div>
+    </div>
+
+    <ul class="drawer-panel__items" data-lenis-prevent>
 
       @for (item of cart.cart()?.items; track item._id) {
 
-        <li class="drawer-item">
+        <li class="drawer-item" [style.--i]="$index">
 
           <div class="drawer-item__media">
 
@@ -182,7 +195,7 @@
         (click)="close()"
         class="btn btn-primary">
 
-        {{ 'cart.checkout' | t }}
+        {{ 'cart.checkout' | t }} <span class="btn__arrow">→</span>
 
       </a>
 

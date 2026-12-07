@@ -28,12 +28,14 @@ import { LucideAngularModule, Eye, EyeOff } from "lucide-angular";
 
 import { EmailVerificationModalComponent } from "../../../components/auth/email-verification-modal/email-verification-modal.component";
 
+import { AuthShowcaseComponent } from "../../../shared/components/auth-showcase/auth-showcase.component";
+
 @Component({
   selector: "app-register",
 
   standalone: true,
 
-  imports: [
+  imports: [AuthShowcaseComponent, 
     CommonModule,
     FormsModule,
     RouterLink,

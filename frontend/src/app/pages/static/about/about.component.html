@@ -1,12 +1,36 @@
-<div class="container static-page">
-  <h1 class="text-h1" appReveal>{{ 'nav.about' | t }}</h1>
-  <div class="static-page__content" appReveal [revealDelay]="0.1">
-    @if (lang.lang() === 'ar') {
-      <p>سوبليّنا هي علامة تجارية للمكملات الرياضية وُلدت من شغف بالأداء والتعافي. نعمل مع علامات موثوقة ومختبَرة معمليًا لنقدّم لك تركيبات حقيقية بدون مبالغات تسويقية.</p>
-      <p>فريقنا يراجع كل دفعة إنتاج، ونعمل مباشرة مع بائعين معتمدين على المنصة لضمان جودة وشفافية كل منتج تراه هنا.</p>
-    } @else {
-      <p>Supplena is a sports-nutrition brand born from a simple idea: give people formulas that actually work, backed by real testing — not marketing noise.</p>
-      <p>We work with vetted sellers and lab-tested brands across our platform, and every product listing goes through the same quality bar before it reaches your cart.</p>
+<div class="container about">
+  <app-page-hero
+    [title]="lang.pick('مكملات حقيقية لناس بتتمرن بجد', 'Real supplements for people who train for real')"
+    [eyebrow]="lang.pick('قصتنا', 'Our story')"
+  ></app-page-hero>
+
+  <section class="about__intro">
+    <p class="about__lead" [appScrollHighlight]="lang.pick(
+      'سبلينا اتولدت من فكرة بسيطة: كل واحد بيتمرن يستاهل يعرف هو بياخد إيه بالظبط. علشان كده بنشتغل مع موزعين رسميين بس، وكل تشغيلة بتتراجع قبل ما توصلك.',
+      'Supplena started with one simple idea: everyone who trains deserves to know exactly what they are taking. So we only work with official distributors, and every batch is checked before it reaches you.')"></p>
+  </section>
+
+  <section class="about__stats">
+    @for (s of stats; track s.en; let i = $index) {
+      <div class="about__stat" appReveal [revealDelay]="i * 0.08">
+        <strong><span [appCountUp]="s.value" [countSuffix]="s.suffix"></span></strong>
+        <span>{{ lang.pick(s.ar, s.en) }}</span>
+      </div>
     }
-  </div>
+  </section>
+
+  <section class="about__values">
+    @for (v of values; track v.en; let i = $index) {
+      <article class="about__value spotlight" appSpotlight appReveal [revealDelay]="i * 0.08">
+        <span class="about__value-num">0{{ i + 1 }}</span>
+        <h2>{{ lang.pick(v.ar, v.en) }}</h2>
+        <p>{{ lang.pick(v.bodyAr, v.bodyEn) }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="about__cta" appReveal revealFrom="zoom">
+    <h2>{{ lang.pick('جاهز تبدأ؟', 'Ready to start?') }}</h2>
+    <a routerLink="/shop" class="btn btn-primary btn-lg" appMagnetic>{{ 'home.heroCta' | t }} <span class="btn__arrow">→</span></a>
+  </section>
 </div>

@@ -7,10 +7,12 @@ import { LanguageService } from '../../../core/services/language.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { LoadingSkeletonComponent } from '../../../shared/components/loading-skeleton/loading-skeleton.component';
 
+import { AdminShellComponent } from "../../../shared/components/admin-shell/admin-shell.component";
+
 @Component({
   selector: 'app-admin-categories',
   standalone: true,
-  imports: [CommonModule, FormsModule, LoadingSkeletonComponent],
+  imports: [AdminShellComponent, CommonModule, FormsModule, LoadingSkeletonComponent],
   templateUrl: './admin-categories.component.html',
   styleUrl: './admin-categories.component.scss'
 })

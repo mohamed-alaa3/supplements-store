@@ -30,6 +30,11 @@ export class ProductCardComponent {
     return this.lang.pick(this.product.nameAr, this.product.nameEn);
   }
 
+  get brandName(): string {
+    const b = this.product.brand;
+    return b && typeof b === 'object' ? b.name : '';
+  }
+
   get effectivePrice(): number {
     const p = this.product;
     if (p.discountType === 'percentage') return p.basePrice * (1 - p.discountValue / 100);

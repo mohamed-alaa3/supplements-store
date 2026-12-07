@@ -18,11 +18,13 @@ import { MotionService } from "../../../core/services/motion.service";
 import { LanguageService } from "../../../core/services/language.service";
 import { TranslatePipe } from "../../../core/i18n/translate.pipe";
 
+import { AuthShowcaseComponent } from "../../../shared/components/auth-showcase/auth-showcase.component";
+
 @Component({
   selector: "app-reset-password",
   standalone: true,
 
-  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
+  imports: [AuthShowcaseComponent, CommonModule, FormsModule, RouterLink, TranslatePipe],
 
   templateUrl: "./reset-password.component.html",
 

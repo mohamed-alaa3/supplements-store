@@ -31,6 +31,7 @@ export class ThemeService {
   private resolveInitialTheme(): ThemeMode {
     const stored = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
     if (stored === "light" || stored === "dark") return stored;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    // The Blaze identity is designed dark-first; light stays one toggle away.
+    return "dark";
   }
 }

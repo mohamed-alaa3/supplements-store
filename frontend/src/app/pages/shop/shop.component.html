@@ -1,23 +1,47 @@
+<section class="page-hero shop-hero">
+  <div class="container">
+    <span class="eyebrow">{{ query.search ? ('nav.search' | t) : ('nav.shop' | t) }}</span>
+    <div class="shop-hero__row">
+      <h1 class="text-mega shop-hero__title" [appSplitText]="heroTitle || ('shop.title' | t)" splitTrigger="load"></h1>
+      @if (meta(); as m) {
+        <span class="shop-hero__count"><span class="ltr-token">{{ m.totalItems }}</span> {{ 'shop.products' | t }}</span>
+      }
+    </div>
+
+    <div class="shop-chips" role="toolbar" [attr.aria-label]="'shop.category' | t">
+      <button type="button" class="shop-chip" [class.is-active]="!query.category" (click)="quickCategory(null)">{{ 'shop.all' | t }}</button>
+      @for (c of categories(); track c._id; let i = $index) {
+        <button type="button" class="shop-chip" [class.is-active]="query.category === c._id" [style.--i]="i" (click)="quickCategory(c._id)">{{ categoryName(c) }}</button>
+      }
+    </div>
+  </div>
+</section>
+
 <div class="container shop">
   <div class="shop__header">
-    <h1 class="text-h1">{{ 'shop.title' | t }}</h1>
+    <p class="shop__count">
+      @if (meta(); as m) { {{ 'shop.resultsCount' | t: { count: m.totalItems } }} }
+    </p>
     <div class="shop__header-actions">
-<button
+      <button
         type="button"
-        class="btn btn-outline shop__filter-toggle"
+        class="shop__filter-toggle"
         aria-controls="shop-filters"
         [attr.aria-expanded]="isFilterPanelOpen()"
         (click)="toggleFilterPanel()"
       >
-  {{ 'shop.filters' | t }}
-</button>
-      <select class="shop__sort" [ngModel]="query.sort" (ngModelChange)="onSortChange($event)" [attr.aria-label]="'shop.sortBy' | t">
-        <option value="newest">{{ 'shop.sortNewest' | t }}</option>
-        <option value="price_asc">{{ 'shop.sortPriceAsc' | t }}</option>
-        <option value="price_desc">{{ 'shop.sortPriceDesc' | t }}</option>
-        <option value="rating">{{ 'shop.sortRating' | t }}</option>
-        <option value="popularity">{{ 'shop.sortPopularity' | t }}</option>
-      </select>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        {{ 'shop.filters' | t }}
+      </button>
+      <div class="shop__sort-wrap">
+        <select class="shop__sort" [ngModel]="query.sort" (ngModelChange)="onSortChange($event)" [attr.aria-label]="'shop.sortBy' | t">
+          <option value="newest">{{ 'shop.sortNewest' | t }}</option>
+          <option value="price_asc">{{ 'shop.sortPriceAsc' | t }}</option>
+          <option value="price_desc">{{ 'shop.sortPriceDesc' | t }}</option>
+          <option value="rating">{{ 'shop.sortRating' | t }}</option>
+          <option value="popularity">{{ 'shop.sortPopularity' | t }}</option>
+        </select>
+      </div>
     </div>
   </div>
 
@@ -30,7 +54,7 @@
       [attr.inert]="isDrawerHidden() ? '' : null"
     >
       <div class="shop__filters-header">
-        <p class="text-h3">{{ 'shop.filters' | t }}</p>
+        <p class="shop__filters-title">{{ 'shop.filters' | t }}</p>
        <button
   type="button"
   class="shop__filters-close"
@@ -91,9 +115,6 @@
     ></div>
 
     <div class="shop__results">
-      @if (meta(); as m) {
-        <p class="text-muted shop__count">{{ 'shop.resultsCount' | t: { count: m.totalItems } }}</p>
-      }
 
       @switch (state()) {
         @case ('loading') { <app-loading-skeleton variant="card" [count]="8"></app-loading-skeleton> }
@@ -110,7 +131,7 @@
         @case ('success') {
           <div class="product-grid">
             @for (product of products(); track product._id; let i = $index) {
-              <div appReveal revealFrom="zoom" [revealDelay]="(i % 4) * 0.07">
+              <div appReveal revealFrom="up" [revealDelay]="(i % 3) * 0.08">
                 <app-product-card [product]="product" [isWishlisted]="isWishlisted(product._id)" (toggleWishlist)="onToggleWishlist($event)"></app-product-card>
               </div>
             }
@@ -119,11 +140,11 @@
           @if (meta(); as m) {
             @if (m.totalPages > 1) {
               <nav class="pagination" aria-label="Pagination">
-                <button type="button" class="pagination__btn" [disabled]="m.page <= 1" (click)="goToPage(m.page - 1)">‹</button>
+                <button type="button" class="pagination__btn pagination__btn--nav" [disabled]="m.page <= 1" (click)="goToPage(m.page - 1)" aria-label="Previous">←</button>
                 @for (p of pageNumbers(m.totalPages); track p) {
                   <button type="button" class="pagination__btn" [class.is-active]="m.page === p" (click)="goToPage(p)">{{ p }}</button>
                 }
-                <button type="button" class="pagination__btn" [disabled]="m.page >= m.totalPages" (click)="goToPage(m.page + 1)">›</button>
+                <button type="button" class="pagination__btn pagination__btn--nav" [disabled]="m.page >= m.totalPages" (click)="goToPage(m.page + 1)" aria-label="Next">→</button>
               </nav>
             }
           }

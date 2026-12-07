@@ -1,5 +1,5 @@
 <div class="container checkout-page">
-  <h1 class="text-h1">{{ 'checkout.title' | t }}</h1>
+  <app-page-hero [title]="'checkout.title' | t" [eyebrow]="lang.pick('خطوة أخيرة', 'Final step')"></app-page-hero>
 
   @switch (state()) {
     @case ('loading') {

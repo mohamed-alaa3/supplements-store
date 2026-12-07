@@ -1,6 +1,22 @@
-<div class="container static-page">
-  <h1 class="text-h1" appReveal>{{ 'nav.contact' | t }}</h1>
+<div class="container contact">
+  <app-page-hero [title]="'nav.contact' | t" [eyebrow]="lang.pick('تواصل معانا', 'Get in touch')"></app-page-hero>
 
+  <div class="contact__grid">
+  <aside class="contact__info">
+    <a class="contact__card spotlight" appSpotlight href="https://wa.me/201000000000" target="_blank" rel="noopener">
+      <span class="contact__icon">💬</span>
+      <span><strong>WhatsApp</strong><small class="ltr-token">+20 100 000 0000</small></span>
+    </a>
+    <a class="contact__card spotlight" appSpotlight href="mailto:support@supplena.store">
+      <span class="contact__icon">✉️</span>
+      <span><strong>{{ 'auth.email' | t }}</strong><small class="ltr-token">support&#64;supplena.store</small></span>
+    </a>
+    <div class="contact__card">
+      <span class="contact__icon">🕘</span>
+      <span><strong>{{ lang.pick('مواعيد العمل', 'Working hours') }}</strong><small>{{ lang.pick('يوميًا 10 ص – 10 م', 'Daily 10am – 10pm') }}</small></span>
+    </div>
+  </aside>
+  <div class="contact__main">
   @if (submitted()) {
     <div class="contact-success" appReveal>
       <p class="text-h3">{{ lang.lang() === 'ar' ? 'شكرًا لك!' : 'Thank you!' }}</p>
@@ -20,7 +36,9 @@
         <span class="text-label">{{ lang.lang() === 'ar' ? 'رسالتك' : 'Message' }}</span>
         <textarea rows="5" name="message" required [(ngModel)]="message"></textarea>
       </label>
-      <button type="submit" class="btn btn-primary">{{ lang.lang() === 'ar' ? 'إرسال' : 'Send' }}</button>
+      <button type="submit" class="btn btn-primary btn-lg">{{ lang.lang() === 'ar' ? 'إرسال' : 'Send' }} <span class="btn__arrow">→</span></button>
     </form>
   }
+  </div>
+  </div>
 </div>

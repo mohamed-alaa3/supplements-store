@@ -1,5 +1,5 @@
 <div class="container cart-page">
-  <h1 class="text-h1">{{ 'cart.title' | t }}</h1>
+  <app-page-hero [title]="'cart.title' | t" [eyebrow]="lang.pick('سلتك', 'Your bag')"></app-page-hero>
 
   @if (!auth.isAuthenticated()) {
     <app-empty-state

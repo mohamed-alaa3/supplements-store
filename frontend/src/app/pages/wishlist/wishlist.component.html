@@ -1,5 +1,5 @@
 <div class="container wishlist-page">
-  <h1 class="text-h1">{{ 'nav.wishlist' | t }}</h1>
+  <app-page-hero [title]="'nav.wishlist' | t" [eyebrow]="lang.pick('اللي عجبك', 'Saved for later')"></app-page-hero>
 
   @switch (state()) {
     @case ('loading') { <app-loading-skeleton variant="card" [count]="4"></app-loading-skeleton> }

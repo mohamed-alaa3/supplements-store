@@ -18,10 +18,12 @@ import { MediaUrlPipe } from "../../core/pipes/media-url.pipe";
 
 type AsyncState = "loading" | "success" | "error";
 
+import { PageHeroComponent } from "../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: "app-cart",
   standalone: true,
-  imports: [
+  imports: [PageHeroComponent, 
     CommonModule,
     FormsModule,
     RouterLink,

@@ -16,10 +16,12 @@ import { MediaUrlPipe } from '../../core/pipes/media-url.pipe';
 
 type AsyncState = 'loading' | 'success' | 'error';
 
+import { PageHeroComponent } from "../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, RevealDirective, StockBadgeComponent, LoadingSkeletonComponent, EmptyStateComponent, MediaUrlPipe],
+  imports: [PageHeroComponent, CommonModule, RouterLink, TranslatePipe, RevealDirective, StockBadgeComponent, LoadingSkeletonComponent, EmptyStateComponent, MediaUrlPipe],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.scss'
 })

@@ -19,10 +19,12 @@ type Tab = 'overview' | 'products' | 'orders';
 const PRODUCT_TYPES: ProductType[] = ['supplement', 'protein', 'vitamin', 'mineral', 'preworkout', 'amino', 'hydration', 'snack', 'equipment', 'bundle'];
 const ORDER_STATUSES: OrderStatus[] = ['confirmed', 'processing', 'shipped', 'delivered'];
 
+import { AdminShellComponent } from "../../../shared/components/admin-shell/admin-shell.component";
+
 @Component({
   selector: 'app-seller-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, LoadingSkeletonComponent, EmptyStateComponent, VariantManagerComponent],
+  imports: [AdminShellComponent, CommonModule, FormsModule, TranslatePipe, LoadingSkeletonComponent, EmptyStateComponent, VariantManagerComponent],
   templateUrl: './seller-dashboard.component.html',
   styleUrl: './seller-dashboard.component.scss'
 })
