@@ -1,5 +1,5 @@
 <div class="container orders-page">
-  <h1 class="text-h1">{{ 'orders.title' | t }}</h1>
+  <app-page-hero [title]="'orders.title' | t" [eyebrow]="lang.pick('حسابك', 'Your account')"></app-page-hero>
 
   @switch (state()) {
     @case ('loading') { <app-loading-skeleton variant="block" height="90px" [count]="4"></app-loading-skeleton> }

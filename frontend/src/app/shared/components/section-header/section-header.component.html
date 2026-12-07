@@ -1,6 +1,16 @@
 <div class="section-header">
-  <h2 class="text-h2">{{ title }}</h2>
+  <div class="section-header__titles">
+    @if (eyebrow) {
+      <span class="eyebrow">{{ eyebrow }}</span>
+    }
+    <h2 class="text-display section-header__title" [appSplitText]="title"></h2>
+  </div>
   @if (seeAllLink) {
-    <a class="section-header__link" [routerLink]="seeAllLink">{{ 'common.seeAll' | t }}</a>
+    <a class="section-header__link link-arrow" [routerLink]="seeAllLink" data-cursor="Open">
+      <span>{{ 'common.seeAll' | t }}</span>
+      <span class="section-header__link-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="btn__arrow"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+    </a>
   }
 </div>

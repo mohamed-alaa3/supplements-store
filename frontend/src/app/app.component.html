@@ -1,14 +1,29 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 
+@if (showIntro()) {
+  <div class="intro" #intro aria-hidden="true">
+    <div class="intro__brand">
+      <span class="intro__mark">S</span>
+      <span class="intro__word">SUPPLENA</span>
+    </div>
+    <div class="intro__count"><span #introCount>0</span>%</div>
+    <div class="intro__bar"><span #introBar></span></div>
+  </div>
+}
+
 <div #progressBar class="scroll-progress" aria-hidden="true"></div>
 
-<app-navbar></app-navbar>
+@if (!isDashboard()) {
+  <app-navbar></app-navbar>
+}
 
 <main id="main-content" #outletHost class="app-outlet">
   <router-outlet></router-outlet>
 </main>
 
-<app-footer></app-footer>
+@if (!isDashboard()) {
+  <app-footer></app-footer>
+}
 <app-toast-host></app-toast-host>
 <app-cart-drawer></app-cart-drawer>
 
@@ -19,7 +34,16 @@
   (click)="scrollToTop()"
   aria-label="Back to top"
 >
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <svg class="back-to-top__ring" viewBox="0 0 52 52" aria-hidden="true">
+    <circle cx="26" cy="26" r="24" pathLength="1" />
+    <circle #ringProgress class="back-to-top__ring-fill" cx="26" cy="26" r="24" pathLength="1" />
+  </svg>
+  <svg class="back-to-top__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
 </button>
+
+@if (fancyCursor) {
+  <div class="cursor-ring" #cursorRing aria-hidden="true"><span class="cursor-ring__label">{{ cursorLabel() }}</span></div>
+  <div class="cursor-dot" #cursorDot aria-hidden="true"></div>
+}

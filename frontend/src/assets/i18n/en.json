@@ -16,7 +16,9 @@
     "sellerDashboard": "Seller Dashboard",
     "adminDashboard": "Admin Dashboard",
     "faq": "FAQ",
-    "menu": "Menu"
+    "menu": "Menu",
+    "searchPlaceholder": "Search whey, creatine, brands…",
+    "popular": "Popular searches"
   },
   "footer": {
     "tagline": "Fuel your training with formulas built for performance.",
@@ -25,7 +27,12 @@
     "support": "Support",
     "newsletterTitle": "Get 10% off your first order",
     "newsletterCta": "Subscribe",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "ctaEyebrow": "Ready when you are",
+    "ctaTitle": "Fuel the next PR.",
+    "ctaButton": "Start shopping",
+    "newsletterNote": "Drops, restocks and coach tips. No spam.",
+    "made": "Built for athletes in Egypt"
   },
   "common": {
     "loading": "Loading…",
@@ -80,7 +87,9 @@
     "rating": "Minimum rating",
     "inStockOnly": "In stock only",
     "clearFilters": "Clear filters",
-    "resultsCount": "{count} products"
+    "resultsCount": "{count} products",
+    "products": "products",
+    "all": "All"
   },
   "product": {
     "selectFlavor": "Flavor",
@@ -93,7 +102,14 @@
     "description": "Description",
     "writeReview": "Write a review",
     "noReviews": "No reviews yet — be the first.",
-    "scoops": "scoops"
+    "scoops": "scoops",
+    "authentic": "100% authentic",
+    "trustShipping": "Fast delivery",
+    "trustShippingSub": "2–4 days nationwide",
+    "trustCod": "Cash on delivery",
+    "trustCodSub": "Pay when it arrives",
+    "trustAuthentic": "Authentic only",
+    "trustAuthenticSub": "Sourced from official distributors"
   },
   "cart": {
     "title": "Your cart",
@@ -101,84 +117,72 @@
     "emptyBody": "Browse the shop and add something that fits your goals.",
     "couponCode": "Coupon code",
     "applyCoupon": "Apply",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "freeShippingUnlocked": "You've unlocked free shipping!",
+    "freeShippingLeft": "Add {amount} EGP more for free shipping"
   },
   "auth": {
-  "loginTitle": "Welcome back",
-  "registerTitle": "Create your account",
-  "fullName": "Full name",
-  "email": "Email",
-  "phone": "Phone",
-  "password": "Password",
-
-  "loginCta": "Log in",
-  "registerCta": "Create account",
-
-  "noAccount": "Don't have an account?",
-  "haveAccount": "Already have an account?",
-
-  "signUp": "Sign up",
-  "signIn": "Sign in",
-
-  "forgotPassword": "Forgot password?",
-  "forgotPasswordTitle": "Forgot your password?",
-  "forgotPasswordDescription": "Enter your email address and we'll send you a link to reset your password.",
-  "emailPlaceholder": "you@example.com",
-  "invalidEmail": "Please enter a valid email address.",
-  "sendResetLink": "Send reset link",
-"sendResetCode": "Send reset code",
-  "backToLogin": "Back to login",
-
-  "rememberPassword": "Remember your password?",
-
-  "checkYourEmail": "Check your email",
-  "resetEmailSent": "If an account exists with this email, we've sent a password reset link to:",
-  "resetEmailHint": "The reset link is valid for 30 minutes.",
-  "backToForgotPassword": "Back to forgot password",
-  "verifyResetOtpTitle": "Verify reset code",
-  "verifyResetOtpDescription": "Enter the 6-digit code we sent to your email address.",
-  "verificationCode": "Verification code",
-  "otpPlaceholder": "Enter 6-digit code",
-  "otpSixDigits": "Enter the 6-digit code sent to your email.",
-  "invalidOtp": "Please enter a valid 6-digit code.",
-  "verifyCode": "Verify code",
-  "didntReceiveCode": "Didn't receive the code?",
-  "resendAvailableIn": "You can resend the code in",
-  "resendCode": "Resend code",
-
-  "resetPasswordDescription": "Choose a new password for your account.",
-
-  "newPasswordPlaceholder": "Enter your new password",
- 
-  "confirmPasswordPlaceholder": "Confirm your new password",
-
-  "resetPasswordTitle": "Reset your password",
-  "newPassword": "New password",
-  "confirmPassword": "Confirm password",
-  "passwordMinLength": "Password must be at least 8 characters.",
-  "confirmPasswordRequired": "Please confirm your password.",
-
-  "showPassword": "Show password",
-  "hidePassword": "Hide password",
-
-  "resetPasswordCta": "Reset password",
-
-  "passwordResetSuccess": "Password reset successfully",
-  "passwordResetSuccessDescription": "Your password has been changed. You can now log in with your new password.",
-
-  "verify": {
-    "title": "Verify your email",
-    "subtitle": "Enter the 6-digit code we sent to your email address.",
-    "success": "Email verified successfully!",
-    "codePlaceholder": "Enter 6-digit code",
-    "loading": "Verifying...",
-    "submit": "Verify email",
-    "resendIn": "Resend code in",
-    "resend": "Resend code",
-    "doNotShare": "Never share your verification code with anyone.",
-    "codeSent": "A new verification code has been sent."
-  }
-},
+    "loginTitle": "Welcome back",
+    "registerTitle": "Create your account",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "loginCta": "Log in",
+    "registerCta": "Create account",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signUp": "Sign up",
+    "signIn": "Sign in",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordTitle": "Forgot your password?",
+    "forgotPasswordDescription": "Enter your email address and we'll send you a link to reset your password.",
+    "emailPlaceholder": "you@example.com",
+    "invalidEmail": "Please enter a valid email address.",
+    "sendResetLink": "Send reset link",
+    "sendResetCode": "Send reset code",
+    "backToLogin": "Back to login",
+    "rememberPassword": "Remember your password?",
+    "checkYourEmail": "Check your email",
+    "resetEmailSent": "If an account exists with this email, we've sent a password reset link to:",
+    "resetEmailHint": "The reset link is valid for 30 minutes.",
+    "backToForgotPassword": "Back to forgot password",
+    "verifyResetOtpTitle": "Verify reset code",
+    "verifyResetOtpDescription": "Enter the 6-digit code we sent to your email address.",
+    "verificationCode": "Verification code",
+    "otpPlaceholder": "Enter 6-digit code",
+    "otpSixDigits": "Enter the 6-digit code sent to your email.",
+    "invalidOtp": "Please enter a valid 6-digit code.",
+    "verifyCode": "Verify code",
+    "didntReceiveCode": "Didn't receive the code?",
+    "resendAvailableIn": "You can resend the code in",
+    "resendCode": "Resend code",
+    "resetPasswordDescription": "Choose a new password for your account.",
+    "newPasswordPlaceholder": "Enter your new password",
+    "confirmPasswordPlaceholder": "Confirm your new password",
+    "resetPasswordTitle": "Reset your password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "passwordMinLength": "Password must be at least 8 characters.",
+    "confirmPasswordRequired": "Please confirm your password.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "resetPasswordCta": "Reset password",
+    "passwordResetSuccess": "Password reset successfully",
+    "passwordResetSuccessDescription": "Your password has been changed. You can now log in with your new password.",
+    "verify": {
+      "title": "Verify your email",
+      "subtitle": "Enter the 6-digit code we sent to your email address.",
+      "success": "Email verified successfully!",
+      "codePlaceholder": "Enter 6-digit code",
+      "loading": "Verifying...",
+      "submit": "Verify email",
+      "resendIn": "Resend code in",
+      "resend": "Resend code",
+      "doNotShare": "Never share your verification code with anyone.",
+      "codeSent": "A new verification code has been sent."
+    }
+  },
   "checkout": {
     "title": "Checkout",
     "contact": "Contact information",

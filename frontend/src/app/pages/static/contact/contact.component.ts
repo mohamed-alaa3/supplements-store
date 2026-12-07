@@ -12,10 +12,13 @@ import { RevealDirective } from '../../../core/motion/reveal.directive';
  * not persist anywhere. Wire it to a real endpoint (or an email service)
  * once one exists rather than inventing a fake one here.
  */
+import { SpotlightDirective } from "../../../core/motion/spotlight.directive";
+import { PageHeroComponent } from "../../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, RevealDirective],
+  imports: [PageHeroComponent, SpotlightDirective, CommonModule, FormsModule, TranslatePipe, RevealDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })

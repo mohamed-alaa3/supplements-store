@@ -1,5 +1,5 @@
 <div class="container bundles-page">
-  <h1 class="text-h1">{{ 'nav.bundles' | t }}</h1>
+  <app-page-hero [title]="'nav.bundles' | t" [eyebrow]="lang.pick('وفّر أكتر', 'Save more')"></app-page-hero>
   <p class="text-muted bundles-page__intro">{{ 'home.bundlesTitle' | t }}</p>
 
   @switch (state()) {

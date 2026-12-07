@@ -1,41 +1,49 @@
-<a class="product-card" appTilt [tiltMax]="6" [routerLink]="['/products', product._id]">
-  <span class="tilt-glare" aria-hidden="true"></span>
+<a class="product-card" appTilt [tiltMax]="5" [tiltScale]="1.015" [routerLink]="['/products', product._id]" data-cursor="View">
   <div class="product-card__media">
+    <span class="tilt-glare" aria-hidden="true"></span>
+    <span class="product-card__aura" aria-hidden="true"></span>
     @if (product.primaryImageUrl) {
-      <img class="product-card__img" [class.is-loaded]="imgLoaded" (load)="imgLoaded = true" [src]="product.primaryImageUrl | mediaUrl" [alt]="name" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-      <span class="product-card__aura" aria-hidden="true"></span>
+      <img class="product-card__img" [class.is-loaded]="imgLoaded" (load)="imgLoaded = true" [src]="product.primaryImageUrl | mediaUrl" [alt]="name" loading="lazy" decoding="async" />
     } @else {
       <div class="product-card__placeholder" aria-hidden="true"></div>
     }
 
     <div class="product-card__badges">
-      @if (product.isBestSeller) { <span class="badge badge--ember badge--pulse">{{ lang.lang() === 'ar' ? 'الأكثر مبيعاً' : 'Best seller' }}</span> }
       @if (hasDiscount) {
         <span class="badge badge--volt">
           {{ product.discountType === 'percentage' ? '-' + product.discountValue + '%' : ('common.discount' | t) }}
         </span>
       }
+      @if (product.isBestSeller) {
+        <span class="badge badge--dark">🔥 {{ lang.lang() === 'ar' ? 'الأكثر مبيعاً' : 'Best seller' }}</span>
+      }
     </div>
-
-    <span class="product-card__cta" aria-hidden="true">
-      {{ lang.lang() === 'ar' ? 'عرض المنتج' : 'View product' }}
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span>
 
     <button type="button" class="product-card__wishlist" [class.is-active]="isWishlisted"
       (click)="onToggleWishlist($event)" [attr.aria-pressed]="isWishlisted" aria-label="Toggle wishlist">
-      <svg width="18" height="18" viewBox="0 0 24 24" [attr.fill]="isWishlisted ? 'currentColor' : 'none'">
-        <path d="M12 20.5s-7.5-4.6-10-9.2C.4 8 1.7 4.5 5 3.4c2.2-.7 4.4.2 5.7 2 .3.4.9.4 1.2 0 1.3-1.8 3.5-2.7 5.7-2 3.3 1.1 4.6 4.6 3 7.9-2.5 4.6-10 9.2-10 9.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <svg width="17" height="17" viewBox="0 0 24 24" [attr.fill]="isWishlisted ? 'currentColor' : 'none'" aria-hidden="true">
+        <path d="M12 20.5s-7.5-4.6-10-9.2C.4 8 1.7 4.5 5 3.4c2.2-.7 4.4.2 5.7 2 .3.4.9.4 1.2 0 1.3-1.8 3.5-2.7 5.7-2 3.3 1.1 4.6 4.6 3 7.9-2.5 4.6-10 9.2-10 9.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
     </button>
+
+    @if (product.stockState && product.stockState !== 'in_stock') {
+      <span class="product-card__stock">
+        <app-stock-badge [state]="product.stockState"></app-stock-badge>
+      </span>
+    }
   </div>
 
   <div class="product-card__body">
+    <div class="product-card__meta">
+      @if (brandName) { <span class="product-card__brand">{{ brandName }}</span> }
+      <app-rating [value]="product.ratingAverage" [count]="product.reviewCount"></app-rating>
+    </div>
     <p class="product-card__name">{{ name }}</p>
-    <app-rating [value]="product.ratingAverage" [count]="product.reviewCount"></app-rating>
     <div class="product-card__footer">
       <app-price-tag [price]="effectivePrice" [compareAt]="hasDiscount ? product.basePrice : undefined" [prefixFrom]="!!product.priceFrom"></app-price-tag>
-      @if (product.stockState) { <app-stock-badge [state]="product.stockState"></app-stock-badge> }
+      <span class="product-card__go" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
     </div>
   </div>
 </a>

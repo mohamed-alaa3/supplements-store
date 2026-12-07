@@ -11,6 +11,46 @@ export interface AdminOverview {
   ordersCount: number;
   pendingReviewsCount: number;
   lowStockVariantsCount: number;
+  // Analytics (older backends may omit these — the UI treats them as optional)
+  outOfStockVariantsCount?: number;
+  revenue?: number;
+  averageOrderValue?: number;
+  period?: {
+    days: number;
+    revenue: number;
+    orders: number;
+    newUsers: number;
+    revenueChange: number;
+    ordersChange: number;
+    newUsersChange: number;
+  };
+  revenueByDay?: Array<{ date: string; revenue: number; orders: number }>;
+  ordersByStatus?: Record<string, number>;
+  topProducts?: Array<{ productId: string; nameEn: string; nameAr: string; units: number; revenue: number; imageUrl: string | null }>;
+  recentOrders?: Array<{
+    _id: string;
+    orderNumber: string;
+    total: number;
+    currency: string;
+    orderStatus: string;
+    paymentStatus: string;
+    createdAt: string;
+    itemsCount: number;
+    customerName: string | null;
+    customerEmail: string | null;
+  }>;
+  lowStock?: Array<{
+    inventoryId: string;
+    sku: string;
+    flavor: string | null;
+    sizeLabel: string | null;
+    productId: string | null;
+    nameEn: string;
+    nameAr: string;
+    available: number;
+    threshold: number;
+    status: string;
+  }>;
 }
 
 /** Thin wrapper for the admin overview endpoint; CRUD for each resource lives in its own service (ProductService, OrderService, etc.) to avoid one god-service. */

@@ -1,16 +1,16 @@
-<div class="container static-page">
-  <h1 class="text-h1" appReveal>{{ 'nav.faq' | t }}</h1>
+<div class="container faq">
+  <app-page-hero [title]="'nav.faq' | t" [eyebrow]="lang.pick('عندك سؤال؟', 'Got questions?')"></app-page-hero>
 
   <div class="faq-list">
 @for (entry of entries; let i = $index; track i) {
-      <div class="faq-item" appReveal [revealDelay]="i * 0.05">
+      <div class="faq-item" [class.is-open]="openIndex() === i" appReveal [revealDelay]="i * 0.05">
         <button type="button" class="faq-item__question" (click)="toggle(i)" [attr.aria-expanded]="openIndex() === i">
-          <span>{{ lang.lang() === 'ar' ? entry.qAr : entry.qEn }}</span>
+          <span class="faq-item__num">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span><span class="faq-item__q">{{ lang.lang() === 'ar' ? entry.qAr : entry.qEn }}</span>
           <span class="faq-item__icon" [class.is-open]="openIndex() === i">+</span>
         </button>
-        @if (openIndex() === i) {
+        <div class="faq-item__panel" [attr.aria-hidden]="openIndex() !== i">
           <p class="faq-item__answer">{{ lang.lang() === 'ar' ? entry.aAr : entry.aEn }}</p>
-        }
+        </div>
       </div>
     }
   </div>

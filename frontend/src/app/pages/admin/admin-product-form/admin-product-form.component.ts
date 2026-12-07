@@ -27,10 +27,12 @@ import { BrandService } from "../../../core/services/brand.service";
 import { LanguageService } from "../../../core/services/language.service";
 import { ToastService } from "../../../core/services/toast.service";
 
+import { AdminShellComponent } from "../../../shared/components/admin-shell/admin-shell.component";
+
 @Component({
   selector: "app-admin-product-form",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, VariantManagerComponent],
+  imports: [AdminShellComponent, CommonModule, ReactiveFormsModule, FormsModule, VariantManagerComponent],
   templateUrl: "./admin-product-form.component.html",
   styleUrl: "./admin-product-form.component.scss",
 })

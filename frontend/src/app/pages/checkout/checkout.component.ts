@@ -17,10 +17,12 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
 
 type AsyncState = 'loading' | 'success' | 'error';
 
+import { PageHeroComponent } from "../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe, LoadingSkeletonComponent, EmptyStateComponent],
+  imports: [PageHeroComponent, CommonModule, FormsModule, RouterLink, TranslatePipe, LoadingSkeletonComponent, EmptyStateComponent],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.scss'
 })

@@ -1,558 +1,200 @@
 <header
   class="navbar"
   [class.navbar--scrolled]="isScrolled()"
+  [class.navbar--hidden]="isHidden() && !isMobileMenuOpen() && !isSearchOpen()"
+  [class.navbar--menu-open]="isMobileMenuOpen()"
 >
+  <div class="navbar__shell">
+    <div class="navbar__row">
 
-  <div class="container navbar__row">
-
-
-    <!-- ================================= -->
-    <!-- Mobile Burger -->
-    <!-- ================================= -->
-
-    <button
-      type="button"
-      class="navbar__burger"
-      [class.is-open]="isMobileMenuOpen()"
-      (click)="toggleMobileMenu()"
-      [attr.aria-expanded]="isMobileMenuOpen()"
-      aria-label="Menu"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-
-    <!-- ================================= -->
-    <!-- Logo -->
-    <!-- ================================= -->
-
-    <a
-      routerLink="/"
-      class="navbar__logo"
-      (click)="closeMobileMenu()"
-    >
-      <span class="navbar__logo-mark">S</span>
-      <span class="navbar__logo-word">SUPPLENA</span>
-    </a>
-
-
-    <!-- ================================= -->
-    <!-- Navigation -->
-    <!-- ================================= -->
-
-    <nav
-      class="navbar__links"
-      [class.is-open]="isMobileMenuOpen()"
-      [attr.dir]="lang.lang() === 'ar' ? 'rtl' : 'ltr'"
-    >
-
-
-      <!-- ================================= -->
-      <!-- Mobile Header -->
-      <!-- ================================= -->
-
-      <div class="navbar__mobile-header">
-
-        <span>
-          {{ 'nav.menu' | t }}
+      <!-- Logo -->
+      <a routerLink="/" class="navbar__logo" (click)="closeMobileMenu()" aria-label="SUPPLENA home">
+        <span class="navbar__logo-mark">
+          <span>S</span>
         </span>
-
-        <button
-          type="button"
-          class="navbar__mobile-close"
-          (click)="closeMobileMenu()"
-          aria-label="Close menu"
-        >
-          ×
-        </button>
-
-      </div>
-
-
-      <!-- ================================= -->
-      <!-- Main Navigation -->
-      <!-- ================================= -->
-
-      <div class="navbar__main-links">
-
-
-        <!-- Shop -->
-
-        <a
-          routerLink="/shop"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="navigateMobile('/shop')"
-        >
-          {{ 'nav.shop' | t }}
-        </a>
-
-
-        <!-- Bundles -->
-
-        <a
-          routerLink="/bundles"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="navigateMobile('/bundles')"
-        >
-          {{ 'nav.bundles' | t }}
-        </a>
-
-
-        <!-- Bundle Builder -->
-
-        <a
-          routerLink="/bundle-builder"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="navigateMobile('/bundle-builder')"
-        >
-          {{ 'nav.bundleBuilder' | t }}
-        </a>
-
-
-        <!-- About -->
-
-        <a
-          routerLink="/about"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="navigateMobile('/about')"
-        >
-          {{ 'nav.about' | t }}
-        </a>
-
-
-        <!-- Contact -->
-
-        <a
-          routerLink="/contact"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="navigateMobile('/contact')"
-        >
-          {{ 'nav.contact' | t }}
-        </a>
-
-      </div>
-
-
-      <!-- ================================= -->
-      <!-- Mobile Account Links -->
-      <!-- ================================= -->
-
-      <div class="navbar__mobile-only">
-
-
-        <!-- Wishlist -->
-
-        <a
-          routerLink="/wishlist"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="navigateMobile('/wishlist')"
-        >
-
-          <span>
-            {{ 'nav.wishlist' | t }}
-          </span>
-
-          @if (wishlist.itemCount() > 0) {
-
-            <span class="navbar__mobile-count">
-              {{ wishlist.itemCount() }}
-            </span>
-
-          }
-
-        </a>
-
-
-        @if (auth.isAuthenticated()) {
-
-
-          <!-- Orders -->
-
-          <a
-            routerLink="/orders"
-            routerLinkActive="is-active"
-            [routerLinkActiveOptions]="{ exact: true }"
-            (click)="navigateMobile('/orders')"
-          >
-            {{ 'nav.orders' | t }}
-          </a>
-
-
-          <!-- Account -->
-
-          <a
-            routerLink="/account"
-            routerLinkActive="is-active"
-            [routerLinkActiveOptions]="{ exact: true }"
-            (click)="navigateMobile('/account')"
-          >
-            {{ 'nav.account' | t }}
-          </a>
-
-
-          <!-- Logout -->
-
-          <button
-            type="button"
-            class="navbar__mobile-logout"
-            (click)="onLogout()"
-          >
-            {{ 'nav.logout' | t }}
-          </button>
-
-
-        } @else {
-
-
-          <!-- Login -->
-
-          <a
-            routerLink="/login"
-            routerLinkActive="is-active"
-            [routerLinkActiveOptions]="{ exact: true }"
-            (click)="navigateMobile('/login')"
-          >
-            {{ 'nav.login' | t }}
-          </a>
-
-
-          <!-- Register -->
-
-          <a
-            routerLink="/register"
-            routerLinkActive="is-active"
-            [routerLinkActiveOptions]="{ exact: true }"
-            (click)="navigateMobile('/register')"
-          >
-            {{ 'auth.signUp' | t }}
-          </a>
-
-        }
-
-      </div>
-
-    </nav>
-
-
-    <!-- ================================= -->
-    <!-- Search -->
-    <!-- ================================= -->
-
-    <div class="navbar__search">
-
-      <input
-        type="search"
-        [placeholder]="'nav.search' | t"
-        #searchInput
-        (keydown.enter)="goToSearch(searchInput.value)"
-      />
-
-    </div>
-
-
-    <!-- ================================= -->
-    <!-- Actions -->
-    <!-- ================================= -->
-
-    <div class="navbar__actions">
-
-
-      <!-- Language -->
-
-      <button
-        type="button"
-        class="navbar__icon-btn"
-        (click)="lang.toggle()"
-        aria-label="Toggle language"
-      >
-        {{ lang.lang() === 'ar' ? 'EN' : 'AR' }}
-      </button>
-
-
-      <!-- Theme -->
-
-      <button
-        type="button"
-        class="navbar__icon-btn"
-        (click)="theme.toggle()"
-        aria-label="Toggle theme"
-      >
-
-        @if (theme.theme() === 'dark') {
-
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-
-            <circle
-              cx="12"
-              cy="12"
-              r="4.5"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-
-            <path
-              d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            />
-
-          </svg>
-
-        } @else {
-
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-
-            <path
-              d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linejoin="round"
-            />
-
-          </svg>
-
-        }
-
-      </button>
-
-
-      <!-- ================================= -->
-      <!-- Desktop Wishlist -->
-      <!-- ================================= -->
-
-      <a
-        routerLink="/wishlist"
-        class="navbar__icon-btn navbar__desktop-only"
-        aria-label="Wishlist"
-      >
-
-        <svg
-          width="19"
-          height="19"
-          viewBox="0 0 24 24"
-          fill="none"
-        >
-
-          <path
-            d="M12 20.5s-7.5-4.6-10-9.2C.4 8 1.7 4.5 5 3.4c2.2-.7 4.4.2 5.7 2 .3.4.9.4 1.2 0 1.3-1.8 3.5-2.7 5.7-2 3.3 1.1 4.6 4.6 3 7.9-2.5 4.6-10 9.2-10 9.2Z"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          />
-
-        </svg>
-
-
-        @if (wishlist.itemCount() > 0) {
-
-          <span class="navbar__badge">
-            {{ wishlist.itemCount() }}
-          </span>
-
-        }
-
+        <span class="navbar__logo-word">SUPPLENA</span>
       </a>
 
+      <!-- Desktop links -->
+      <nav class="navbar__links" [attr.aria-label]="'nav.menu' | t">
+        @for (link of links; track link.path) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="navbar__link"
+          >
+            <span class="navbar__link-clip"><span class="navbar__link-text" [attr.data-text]="link.key | t">{{ link.key | t }}</span></span>
+          </a>
+        }
+      </nav>
 
-      <!-- ================================= -->
-      <!-- Desktop Account -->
-      <!-- ================================= -->
+      <!-- Actions -->
+      <div class="navbar__actions">
+        <button type="button" class="navbar__icon-btn navbar__search-btn" (click)="openSearch()" [attr.aria-label]="'nav.search' | t">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="navbar__search-label">{{ 'nav.search' | t }}</span>
+          <kbd class="navbar__kbd">/</kbd>
+        </button>
 
-      <div class="navbar__account navbar__desktop-only">
+        <button type="button" class="navbar__icon-btn navbar__text-btn" (click)="lang.toggle()" aria-label="Toggle language">
+          {{ lang.lang() === 'ar' ? 'EN' : 'عربي' }}
+        </button>
 
+        <button type="button" class="navbar__icon-btn navbar__theme-btn" (click)="theme.toggle()" aria-label="Toggle theme">
+          <span class="navbar__theme-icon" [class.is-dark]="theme.theme() === 'dark'">
+            <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.7" />
+              <path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+
+        <a routerLink="/wishlist" class="navbar__icon-btn navbar__desktop-only" [attr.aria-label]="'nav.wishlist' | t">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-10-9.2C.4 8 1.7 4.5 5 3.4c2.2-.7 4.4.2 5.7 2 .3.4.9.4 1.2 0 1.3-1.8 3.5-2.7 5.7-2 3.3 1.1 4.6 4.6 3 7.9-2.5 4.6-10 9.2-10 9.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          </svg>
+          @if (wishlist.itemCount() > 0) {
+            <span class="navbar__badge">{{ wishlist.itemCount() }}</span>
+          }
+        </a>
+
+        <div class="navbar__account navbar__desktop-only">
+          <button type="button" class="navbar__icon-btn" (click)="toggleAccountMenu()" [attr.aria-expanded]="isAccountMenuOpen()" [attr.aria-label]="'nav.account' | t">
+            @if (auth.isAuthenticated() && initials()) {
+              <span class="navbar__avatar">{{ initials() }}</span>
+            } @else {
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7" />
+                <path d="M4.5 20c1.4-3.6 4.4-5.5 7.5-5.5s6.1 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            }
+          </button>
+
+          @if (isAccountMenuOpen()) {
+            <div class="navbar__dropdown" role="menu">
+              @if (auth.isAuthenticated()) {
+                <div class="navbar__dropdown-head">
+                  <span class="navbar__avatar navbar__avatar--lg">{{ initials() }}</span>
+                  <div>
+                    <strong>{{ auth.user()?.fullName }}</strong>
+                    <small>{{ auth.user()?.email }}</small>
+                  </div>
+                </div>
+                <a routerLink="/account" (click)="toggleAccountMenu()">{{ 'nav.account' | t }}</a>
+                <a routerLink="/orders" (click)="toggleAccountMenu()">{{ 'nav.orders' | t }}</a>
+                @if (auth.role() === 'seller') {
+                  <a routerLink="/seller" (click)="toggleAccountMenu()">{{ 'nav.sellerDashboard' | t }}</a>
+                }
+                @if (auth.role() === 'admin') {
+                  <a routerLink="/admin" class="is-accent" (click)="toggleAccountMenu()">{{ 'nav.adminDashboard' | t }} <span class="btn__arrow">→</span></a>
+                }
+                <button type="button" class="is-danger" (click)="onLogout()">{{ 'nav.logout' | t }}</button>
+              } @else {
+                <a routerLink="/login" (click)="toggleAccountMenu()">{{ 'nav.login' | t }}</a>
+                <a routerLink="/register" class="is-accent" (click)="toggleAccountMenu()">{{ 'auth.signUp' | t }} <span class="btn__arrow">→</span></a>
+              }
+            </div>
+          }
+        </div>
 
         <button
           type="button"
-          class="navbar__icon-btn"
-          (click)="toggleAccountMenu()"
-          aria-label="Account"
+          class="navbar__cart"
+          (click)="cartDrawer.toggle()"
+          [attr.aria-label]="'nav.cart' | t"
+          [class.is-bumped]="cartBump()"
         >
-
-          <svg
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-
-            <circle
-              cx="12"
-              cy="8"
-              r="3.4"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-
-            <path
-              d="M4.5 20c1.4-3.6 4.4-5.5 7.5-5.5s6.1 1.9 7.5 5.5"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            />
-
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
           </svg>
-
+          <span class="navbar__cart-count">{{ cart.itemCount() }}</span>
         </button>
 
-
-        @if (isAccountMenuOpen()) {
-
-          <div class="navbar__dropdown">
-
-
-            @if (auth.isAuthenticated()) {
-
-
-              <a
-                routerLink="/account"
-                (click)="toggleAccountMenu()"
-              >
-                {{ 'nav.account' | t }}
-              </a>
-
-
-              <a
-                routerLink="/orders"
-                (click)="toggleAccountMenu()"
-              >
-                {{ 'nav.orders' | t }}
-              </a>
-
-
-              @if (auth.role() === 'seller') {
-
-                <a
-                  routerLink="/seller"
-                  (click)="toggleAccountMenu()"
-                >
-                  {{ 'nav.sellerDashboard' | t }}
-                </a>
-
-              }
-
-
-              @if (auth.role() === 'admin') {
-
-                <a
-                  routerLink="/admin"
-                  (click)="toggleAccountMenu()"
-                >
-                  {{ 'nav.adminDashboard' | t }}
-                </a>
-
-              }
-
-
-              <button
-                type="button"
-                (click)="onLogout()"
-              >
-                {{ 'nav.logout' | t }}
-              </button>
-
-
-            } @else {
-
-
-              <a
-                routerLink="/login"
-                (click)="toggleAccountMenu()"
-              >
-                {{ 'nav.login' | t }}
-              </a>
-
-
-              <a
-                routerLink="/register"
-                (click)="toggleAccountMenu()"
-              >
-                {{ 'auth.signUp' | t }}
-              </a>
-
-            }
-
-          </div>
-
-        }
-
-      </div>
-
-
-      <!-- ================================= -->
-      <!-- Cart -->
-      <!-- ================================= -->
-
-      <button
-        type="button"
-        class="navbar__icon-btn navbar__cart"
-        (click)="cartDrawer.toggle()"
-        aria-label="Cart"
-        [class.is-bumped]="cartBump()"
-      >
-
-        <svg
-          width="19"
-          height="19"
-          viewBox="0 0 24 24"
-          fill="none"
+        <button
+          type="button"
+          class="navbar__burger"
+          [class.is-open]="isMobileMenuOpen()"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="isMobileMenuOpen()"
+          aria-label="Menu"
         >
-
-          <path
-            d="M3 4h2l2.4 12.1a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.6L20 8H6"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-
-          <circle
-            cx="9.5"
-            cy="20.5"
-            r="1.3"
-            fill="currentColor"
-          />
-
-          <circle
-            cx="17"
-            cy="20.5"
-            r="1.3"
-            fill="currentColor"
-          />
-
-        </svg>
-
-
-        @if (cart.itemCount() > 0) {
-
-          <span class="navbar__badge navbar__badge--volt">
-            {{ cart.itemCount() }}
-          </span>
-
-        }
-
-      </button>
-
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-
   </div>
-
 </header>
+
+<!-- Full-screen mobile menu -->
+<div class="mobile-menu" [class.is-open]="isMobileMenuOpen()" [attr.aria-hidden]="!isMobileMenuOpen()" data-lenis-prevent>
+  <div class="mobile-menu__glow" aria-hidden="true"></div>
+  <nav class="mobile-menu__links">
+    @for (link of links; track link.path; let i = $index) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        [style.--i]="i"
+        (click)="navigateMobile(link.path)"
+        [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
+      >
+        <span class="mobile-menu__index">0{{ i + 1 }}</span>
+        <span class="mobile-menu__label">{{ link.key | t }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="mobile-menu__footer" [style.--i]="links.length">
+    <a routerLink="/wishlist" (click)="navigateMobile('/wishlist')" class="chip" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">
+      {{ 'nav.wishlist' | t }}
+      @if (wishlist.itemCount() > 0) { <span class="navbar__mobile-count">{{ wishlist.itemCount() }}</span> }
+    </a>
+    @if (auth.isAuthenticated()) {
+      <a routerLink="/orders" (click)="navigateMobile('/orders')" class="chip" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">{{ 'nav.orders' | t }}</a>
+      <a routerLink="/account" (click)="navigateMobile('/account')" class="chip" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">{{ 'nav.account' | t }}</a>
+      @if (auth.role() === 'admin') {
+        <a routerLink="/admin" (click)="navigateMobile('/admin')" class="chip chip--accent" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">{{ 'nav.adminDashboard' | t }}</a>
+      }
+      @if (auth.role() === 'seller') {
+        <a routerLink="/seller" (click)="navigateMobile('/seller')" class="chip chip--accent" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">{{ 'nav.sellerDashboard' | t }}</a>
+      }
+      <button type="button" class="chip" (click)="onLogout()" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">{{ 'nav.logout' | t }}</button>
+    } @else {
+      <a routerLink="/login" (click)="navigateMobile('/login')" class="chip" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">{{ 'nav.login' | t }}</a>
+      <a routerLink="/register" (click)="navigateMobile('/register')" class="chip chip--accent" [attr.tabindex]="isMobileMenuOpen() ? 0 : -1">{{ 'auth.signUp' | t }}</a>
+    }
+  </div>
+</div>
+
+<!-- Search overlay -->
+@if (isSearchOpen()) {
+  <div class="search-overlay" role="dialog" aria-modal="true" [attr.aria-label]="'nav.search' | t" (click)="closeSearch()" data-lenis-prevent>
+    <div class="search-overlay__panel" (click)="$event.stopPropagation()">
+      <form class="search-overlay__form" (submit)="$event.preventDefault(); goToSearch(searchInput.value)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" />
+          <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <input #searchInput type="search" [placeholder]="'nav.searchPlaceholder' | t" autocomplete="off" (keydown.escape)="closeSearch()" />
+        <button type="button" class="search-overlay__esc" (click)="closeSearch()">Esc</button>
+      </form>
+      <div class="search-overlay__suggest">
+        <span class="eyebrow">{{ 'nav.popular' | t }}</span>
+        <div class="search-overlay__chips">
+          @for (term of popularSearches; track term; let i = $index) {
+            <button type="button" class="chip" [style.--i]="i" (click)="goToSearch(term)">{{ term }}</button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

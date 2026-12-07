@@ -1,629 +1,359 @@
-<div class="container admin-page">
+<app-admin-shell>
+  <div class="dash">
+    <!-- ============ Header ============ -->
+    <header class="dash__head">
+      <div>
+        <span class="eyebrow">{{ "admin.overview" | t }}</span>
+        <h1 class="dash__title">{{ lang.pick('لوحة التحكم', 'Command center') }}</h1>
+        <p class="dash__sub">{{ lang.pick('كل أرقام متجرك في مكان واحد — آخر ٣٠ يوم.', 'Everything happening in your store — last 30 days.') }}</p>
+      </div>
+      <div class="dash__head-actions">
+        <button type="button" class="dash__ghost" (click)="retry()" [class.is-spinning]="loading()" [attr.aria-label]="'common.retry' | t">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>{{ lang.pick('تحديث', 'Refresh') }}</span>
+        </button>
+        <a routerLink="/admin/products/new" class="btn btn-primary dash__cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+          {{ lang.pick('منتج جديد', 'New product') }}
+        </a>
+      </div>
+    </header>
 
-  <!-- Header -->
-  <header class="admin-page__header">
-    <div>
-      <p class="admin-page__eyebrow">
-        {{ "admin.overview" | t }}
-      </p>
-
-      <h1 class="text-h1">
-        {{ "nav.adminDashboard" | t }}
-      </h1>
-    </div>
-  </header>
-
-  <div class="admin-layout">
-
-    <!-- Management Sidebar -->
-    <aside class="management-sidebar">
-
-      <div class="management-sidebar__header">
-        <div class="management-sidebar__icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M4 5h16M4 12h16M4 19h16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-        </div>
-
+    @if (loading() && !overview()) {
+      <div class="dash__kpis">
+        @for (i of [1, 2, 3, 4]; track i) { <div class="skel skel--kpi"></div> }
+      </div>
+      <div class="dash__grid">
+        <div class="skel skel--chart"></div>
+        <div class="skel skel--side"></div>
+      </div>
+    } @else if (error() && !overview()) {
+      <section class="dash-error" role="alert">
+        <span class="dash-error__icon" aria-hidden="true">!</span>
         <div>
-          <span class="management-sidebar__eyebrow">
-            {{ "admin.management" | t }}
-          </span>
-
-          <h2>
-            {{ "admin.quickActions" | t }}
-          </h2>
+          <h2>{{ "admin.loadErrorTitle" | t }}</h2>
+          <p>{{ "admin.loadErrorBody" | t }}</p>
         </div>
+        <button type="button" class="btn btn-outline" (click)="retry()">{{ "common.retry" | t }}</button>
+      </section>
+    } @else if (overview()) {
+      <!-- ============ KPI cards ============ -->
+      <section class="dash__kpis" [attr.aria-label]="'admin.statistics' | t">
+        @for (k of kpis(); track k.key; let i = $index) {
+          <article class="kpi" [attr.data-tone]="k.tone" [style.--i]="i" appSpotlight>
+            <div class="kpi__top">
+              <span class="kpi__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path [attr.d]="k.icon" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              @if (k.change !== undefined && k.change !== null) {
+                <span class="kpi__delta" [class.is-down]="k.change < 0">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <span class="ltr-token">{{ k.change > 0 ? '+' : '' }}{{ k.change }}%</span>
+                </span>
+              }
+            </div>
+            <span class="kpi__label">{{ lang.pick(k.ar, k.en) }}</span>
+            <strong class="kpi__value ltr-token">
+              <span [appCountUp]="k.value"></span>
+              @if (k.key === 'revenue' || k.key === 'aov') { <small>{{ currency() }}</small> }
+            </strong>
+            @if (k.spark) {
+              <svg class="kpi__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+                <path [attr.d]="k.spark" />
+              </svg>
+            } @else {
+              <span class="kpi__foot">{{ lang.pick('إجمالي العملاء', 'Total customers') }}: <b class="ltr-token">{{ overview()!.usersCount }}</b></span>
+            }
+          </article>
+        }
+      </section>
+
+      <!-- ============ Revenue chart + donut ============ -->
+      <div class="dash__grid">
+        <section class="card chart-card">
+          <header class="card__head">
+            <div>
+              <h2 class="card__title">{{ lang.pick('الإيرادات', 'Revenue') }}</h2>
+              <p class="card__sub">{{ lang.pick('آخر ٣٠ يوم — بدون الطلبات الملغية', 'Last 30 days · excludes cancelled orders') }}</p>
+            </div>
+            <div class="chart-card__totals">
+              <div>
+                <small>{{ lang.pick('الإجمالي', 'Total') }}</small>
+                <strong class="ltr-token">{{ money(chartTotals().revenue) }} <em>{{ currency() }}</em></strong>
+              </div>
+              <div>
+                <small>{{ lang.pick('الطلبات', 'Orders') }}</small>
+                <strong class="ltr-token">{{ chartTotals().orders }}</strong>
+              </div>
+            </div>
+          </header>
+
+          <div class="chart" (pointerleave)="hoverIndex.set(null)">
+            @if (days().length) {
+              <svg
+                #svg
+                class="chart__svg"
+                [attr.viewBox]="'0 0 ' + chartW + ' ' + chartH"
+                preserveAspectRatio="none"
+                (pointermove)="onChartMove($event, svg)"
+                role="img"
+                [attr.aria-label]="lang.pick('رسم بياني للإيرادات', 'Revenue chart')"
+              >
+                <defs>
+                  <linearGradient id="dashArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" style="stop-color: var(--color-volt); stop-opacity: 0.6" />
+                    <stop offset="100%" style="stop-color: var(--color-volt); stop-opacity: 0" />
+                  </linearGradient>
+                  <linearGradient id="dashLine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" style="stop-color: var(--color-ember)" />
+                    <stop offset="100%" style="stop-color: var(--color-volt)" />
+                  </linearGradient>
+                </defs>
+                @for (g of gridLines(); track g.y) {
+                  <line class="chart__grid" x1="0" [attr.x2]="chartW" [attr.y1]="g.y" [attr.y2]="g.y" />
+                }
+                <path class="chart__area" [attr.d]="areaPath()" fill="url(#dashArea)" />
+                <path class="chart__line" [attr.d]="linePath()" stroke="url(#dashLine)" />
+                @if (hovered(); as h) {
+                  <line class="chart__cursor" [attr.x1]="h.x" [attr.x2]="h.x" y1="0" [attr.y2]="chartH - 28" />
+                }
+              </svg>
+              <div class="chart__ylabels" aria-hidden="true">
+                @for (g of gridLines(); track g.y) {
+                  <span [style.top.%]="(g.y / chartH) * 100">{{ g.label }}</span>
+                }
+              </div>
+              <div class="chart__xlabels" aria-hidden="true">
+                @for (x of xLabels(); track x.x) {
+                  <span [style.left.%]="(x.x / chartW) * 100">{{ x.label }}</span>
+                }
+              </div>
+              @if (hovered(); as h) {
+                <span class="chart__dot" [style.--x]="h.leftPct / 100" [style.--y]="h.topPct / 100"></span>
+                <div class="chart__tip" [style.--x]="h.leftPct / 100" [style.--y]="h.topPct / 100" [class.is-flip]="h.leftPct > 70">
+                  <small>{{ h.label }}</small>
+                  <strong class="ltr-token">{{ money(h.revenue) }} {{ currency() }}</strong>
+                  <span>{{ h.orders }} {{ lang.pick('طلب', h.orders === 1 ? 'order' : 'orders') }}</span>
+                </div>
+              }
+            } @else {
+              <p class="empty">{{ lang.pick('مفيش بيانات لسه', 'No data yet') }}</p>
+            }
+          </div>
+        </section>
+
+        <section class="card donut-card">
+          <header class="card__head">
+            <div>
+              <h2 class="card__title">{{ lang.pick('حالة الطلبات', 'Order status') }}</h2>
+              <p class="card__sub">{{ lang.pick('كل الطلبات', 'All time') }}</p>
+            </div>
+          </header>
+          <div class="donut">
+            <svg viewBox="0 0 140 140" class="donut__svg" aria-hidden="true">
+              <circle cx="70" cy="70" r="52" class="donut__track" />
+              @for (s of donut().segments; track s.key) {
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  class="donut__seg"
+                  [class.is-dim]="hoverStatus() && hoverStatus() !== s.key"
+                  [attr.stroke]="s.color"
+                  [attr.stroke-dasharray]="s.dash"
+                  [attr.stroke-dashoffset]="s.offset"
+                  [style.--i]="s.i"
+                  (pointerenter)="hoverStatus.set(s.key)"
+                  (pointerleave)="hoverStatus.set(null)"
+                />
+              }
+            </svg>
+            <div class="donut__center">
+              @if (donutFocus(); as f) {
+                <strong class="ltr-token">{{ f.pct }}%</strong>
+                <small>{{ lang.pick(f.ar, f.en) }}</small>
+              } @else {
+                <strong class="ltr-token">{{ donut().total }}</strong>
+                <small>{{ lang.pick('طلب', 'orders') }}</small>
+              }
+            </div>
+          </div>
+          <ul class="legend">
+            @for (s of donut().segments; track s.key) {
+              <li
+                [class.is-active]="hoverStatus() === s.key"
+                (pointerenter)="hoverStatus.set(s.key)"
+                (pointerleave)="hoverStatus.set(null)"
+              >
+                <i [style.background]="s.color"></i>
+                <span>{{ lang.pick(s.ar, s.en) }}</span>
+                <b class="ltr-token">{{ s.value }}</b>
+              </li>
+            } @empty {
+              <li class="empty">{{ lang.pick('مفيش طلبات لسه', 'No orders yet') }}</li>
+            }
+          </ul>
+        </section>
       </div>
 
-      <nav
-        class="management-nav"
-        [attr.aria-label]="'admin.management' | t"
-      >
-
-        <!-- Products -->
-        <a
-          routerLink="/admin/products"
-          class="management-item"
-        >
-          <span class="management-item__icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="m4 7 8-4 8 4-8 4-8-4Z
-                   M4 7v10l8 4 8-4V7
-                   M12 11v10"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </span>
-
-          <span class="management-item__content">
-            <strong>
-              {{ "admin.products" | t }}
-            </strong>
-
-            <small>
-              {{ "admin.productsDescription" | t }}
-            </small>
-          </span>
-
-          <span
-            class="management-item__arrow"
-            aria-hidden="true"
-          >
-            →
-          </span>
-        </a>
-
-
-        <!-- Orders -->
-        <a
-          routerLink="/admin/orders"
-          class="management-item"
-        >
-          <span class="management-item__icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M6 3h12v18H6z
-                   M9 7h6
-                   M9 11h6
-                   M9 15h4"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </span>
-
-          <span class="management-item__content">
-            <strong>
-              {{ "admin.orders" | t }}
-            </strong>
-
-            <small>
-              {{ "admin.ordersDescription" | t }}
-            </small>
-          </span>
-
-          <span
-            class="management-item__arrow"
-            aria-hidden="true"
-          >
-            →
-          </span>
-        </a>
-
-
-        <!-- Categories -->
-        <a
-          routerLink="/admin/categories"
-          class="management-item"
-        >
-          <span class="management-item__icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect
-                x="4"
-                y="4"
-                width="6"
-                height="6"
-                rx="1"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              />
-
-              <rect
-                x="14"
-                y="4"
-                width="6"
-                height="6"
-                rx="1"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              />
-
-              <rect
-                x="4"
-                y="14"
-                width="6"
-                height="6"
-                rx="1"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              />
-
-              <rect
-                x="14"
-                y="14"
-                width="6"
-                height="6"
-                rx="1"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              />
-            </svg>
-          </span>
-
-          <span class="management-item__content">
-            <strong>
-              {{ "admin.categories" | t }}
-            </strong>
-
-            <small>
-              {{ "admin.categoriesDescription" | t }}
-            </small>
-          </span>
-
-          <span
-            class="management-item__arrow"
-            aria-hidden="true"
-          >
-            →
-          </span>
-        </a>
-
-
-        <!-- Customers -->
-        <a
-          routerLink="/admin/customers"
-          class="management-item"
-        >
-          <span class="management-item__icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle
-                cx="12"
-                cy="8"
-                r="3"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              />
-
-              <path
-                d="M5 20c.8-3.5 3.1-5 7-5s6.2 1.5 7 5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-              />
-            </svg>
-          </span>
-
-          <span class="management-item__content">
-            <strong>
-              {{ "admin.customers" | t }}
-            </strong>
-
-            <small>
-              {{ "admin.customersDescription" | t }}
-            </small>
-          </span>
-
-          <span
-            class="management-item__arrow"
-            aria-hidden="true"
-          >
-            →
-          </span>
-        </a>
-
-      </nav>
-    </aside>
-
-
-    <!-- Main Dashboard -->
-    <main class="dashboard-main">
-
-      @if (loading()) {
-
-        <section
-          class="stat-grid"
-          [attr.aria-label]="'admin.statistics' | t"
-        >
-
-          @for (item of [1,2,3,4,5,6]; track item) {
-
-            <app-loading-skeleton
-              variant="block"
-              height="150px"
-              [count]="1">
-            </app-loading-skeleton>
-
+      <!-- ============ Mini stats strip ============ -->
+      <section class="mini-strip">
+        @for (m of miniStats(); track m.en; let i = $index) {
+          @if (m.link) {
+            <a class="mini" [routerLink]="m.link" [class.is-alert]="m.alert" [style.--i]="i">
+              <small>{{ lang.pick(m.ar, m.en) }}</small>
+              <strong class="ltr-token" [appCountUp]="m.value"></strong>
+            </a>
+          } @else {
+            <div class="mini" [class.is-alert]="m.alert" [style.--i]="i">
+              <small>{{ lang.pick(m.ar, m.en) }}</small>
+              <strong class="ltr-token" [appCountUp]="m.value"></strong>
+            </div>
           }
+        }
+      </section>
 
-        </section>
-
-
-      } @else if (error()) {
-
-        <section
-          class="admin-error"
-          role="alert"
-        >
-
-          <div
-            class="admin-error__icon"
-            aria-hidden="true"
-          >
-            !
+      <!-- ============ Recent orders + top products ============ -->
+      <div class="dash__grid dash__grid--flip">
+        <section class="card orders-card">
+          <header class="card__head">
+            <div>
+              <h2 class="card__title">{{ lang.pick('أحدث الطلبات', 'Recent orders') }}</h2>
+              <p class="card__sub">{{ lang.pick('آخر الطلبات اللي وصلت', 'Latest activity in your store') }}</p>
+            </div>
+            <a routerLink="/admin/orders" class="card__link">
+              {{ lang.pick('عرض الكل', 'View all') }}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </header>
+          <div class="table-wrap" data-lenis-prevent>
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th>{{ lang.pick('الطلب', 'Order') }}</th>
+                  <th>{{ lang.pick('العميل', 'Customer') }}</th>
+                  <th>{{ lang.pick('الحالة', 'Status') }}</th>
+                  <th class="num">{{ lang.pick('الإجمالي', 'Total') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ord of recentOrders(); track ord._id; let i = $index) {
+                  <tr [style.--i]="i">
+                    <td>
+                      <span class="dtable__id ltr-token">#{{ ord.orderNumber }}</span>
+                      <small class="dtable__muted">{{ timeAgo(ord.createdAt) }} · {{ ord.itemsCount }} {{ lang.pick('منتج', 'items') }}</small>
+                    </td>
+                    <td>
+                      <span class="dtable__who">
+                        <span class="dtable__avatar">{{ initials(ord.customerName) }}</span>
+                        <span>
+                          <b>{{ ord.customerName || lang.pick('ضيف', 'Guest') }}</b>
+                          <small class="dtable__muted">{{ ord.customerEmail }}</small>
+                        </span>
+                      </span>
+                    </td>
+                    <td>
+                      <span class="pill" [style.--c]="status(ord.orderStatus).color">{{ lang.pick(status(ord.orderStatus).ar, status(ord.orderStatus).en) }}</span>
+                    </td>
+                    <td class="num ltr-token"><b>{{ money(ord.total) }}</b> <small class="dtable__muted">{{ currency() }}</small></td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="4" class="empty">{{ lang.pick('مفيش طلبات لسه', 'No orders yet') }}</td></tr>
+                }
+              </tbody>
+            </table>
           </div>
+        </section>
 
-          <div class="admin-error__content">
+        <section class="card top-card">
+          <header class="card__head">
+            <div>
+              <h2 class="card__title">{{ lang.pick('الأكثر مبيعاً', 'Top sellers') }}</h2>
+              <p class="card__sub">{{ lang.pick('حسب الإيراد', 'By revenue') }}</p>
+            </div>
+          </header>
+          <ol class="top-list">
+            @for (p of topProducts(); track p.productId) {
+              <li [style.--i]="p.rank">
+                <span class="top-list__rank ltr-token">{{ p.rank < 10 ? '0' + p.rank : p.rank }}</span>
+                <span class="top-list__img">
+                  @if (p.imageUrl) { <img [src]="p.imageUrl" [alt]="lang.pick(p.nameAr, p.nameEn)" loading="lazy" /> }
+                </span>
+                <span class="top-list__body">
+                  <b>{{ lang.pick(p.nameAr, p.nameEn) }}</b>
+                  <span class="top-list__bar"><i [style.--w]="p.pct + '%'"></i></span>
+                  <small class="ltr-token">{{ p.units }} {{ lang.pick('وحدة', 'units') }} · {{ money(p.revenue) }} {{ currency() }}</small>
+                </span>
+              </li>
+            } @empty {
+              <li class="empty">{{ lang.pick('مفيش مبيعات لسه', 'No sales yet') }}</li>
+            }
+          </ol>
+        </section>
+      </div>
 
-            <h2>
-              {{ "admin.loadErrorTitle" | t }}
-            </h2>
+      <!-- ============ Low stock + quick actions ============ -->
+      <div class="dash__grid dash__grid--even">
+        <section class="card stock-card">
+          <header class="card__head">
+            <div>
+              <h2 class="card__title">
+                {{ lang.pick('تنبيهات المخزون', 'Stock alerts') }}
+                @if (lowStock().length) { <span class="card__badge ltr-token">{{ lowStock().length }}</span> }
+              </h2>
+              <p class="card__sub">{{ lang.pick('أصناف قربت تخلص', 'Variants running low') }}</p>
+            </div>
+          </header>
+          <ul class="stock-list" data-lenis-prevent>
+            @for (s of lowStock(); track s.inventoryId) {
+              <li [class.is-out]="s.available <= 0">
+                <span class="stock-list__meter" [style.--p]="s.threshold ? Math.min(100, (s.available / s.threshold) * 100) : 0"></span>
+                <span class="stock-list__body">
+                  <b>{{ lang.pick(s.nameAr, s.nameEn) }}</b>
+                  <small class="ltr-token">{{ s.sku }}@if (s.flavor) { · {{ s.flavor }} }@if (s.sizeLabel) { · {{ s.sizeLabel }} }</small>
+                </span>
+                <span class="stock-list__qty ltr-token">{{ s.available }}<small>/{{ s.threshold }}</small></span>
+              </li>
+            } @empty {
+              <li class="stock-list__ok">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                {{ lang.pick('المخزون كله تمام 👌', 'All stock levels are healthy') }}
+              </li>
+            }
+          </ul>
+        </section>
 
-            <p class="text-muted">
-              {{ "admin.loadErrorBody" | t }}
-            </p>
-
+        <section class="card actions-card">
+          <header class="card__head">
+            <div>
+              <h2 class="card__title">{{ "admin.quickActions" | t }}</h2>
+              <p class="card__sub">{{ lang.pick('اختصارات للمهام اليومية', 'Shortcuts for everyday tasks') }}</p>
+            </div>
+          </header>
+          <div class="actions">
+            <a routerLink="/admin/products/new" class="action" appSpotlight>
+              <span class="action__icon" data-tone="volt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+              <b>{{ lang.pick('إضافة منتج', 'Add product') }}</b>
+              <small>{{ "admin.productsDescription" | t }}</small>
+            </a>
+            <a routerLink="/admin/orders" class="action" appSpotlight>
+              <span class="action__icon" data-tone="ember"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <b>{{ "admin.orders" | t }}</b>
+              <small>{{ "admin.ordersDescription" | t }}</small>
+            </a>
+            <a routerLink="/admin/categories" class="action" appSpotlight>
+              <span class="action__icon" data-tone="sky"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg></span>
+              <b>{{ "admin.categories" | t }}</b>
+              <small>{{ "admin.categoriesDescription" | t }}</small>
+            </a>
+            <a routerLink="/admin/customers" class="action" appSpotlight>
+              <span class="action__icon" data-tone="lime"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10c.8-4 3.4-6 7-6s6.2 2 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></span>
+              <b>{{ "admin.customers" | t }}</b>
+              <small>{{ "admin.customersDescription" | t }}</small>
+            </a>
           </div>
-
-          <button
-            type="button"
-            class="btn btn-outline"
-            (click)="retry()"
-          >
-            {{ "common.retry" | t }}
-          </button>
-
         </section>
-
-
-      } @else if (overview()) {
-
-        <section
-          class="stat-grid"
-          [attr.aria-label]="'admin.statistics' | t"
-        >
-
-          <!-- Products -->
-          <article class="stat-card stat-card--products">
-
-            <div class="stat-card__top">
-
-              <span
-                class="stat-card__icon"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="m4 7 8-4 8 4-8 4-8-4Z
-                       M4 7v10l8 4 8-4V7"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-
-              <span
-                class="stat-card__pulse"
-                aria-hidden="true"
-              ></span>
-
-            </div>
-
-            <div>
-
-              <span class="stat-card__value">
-                {{ overview()!.productsCount }}
-              </span>
-
-              <span class="stat-card__label">
-                {{ "admin.products" | t }}
-              </span>
-
-            </div>
-
-          </article>
-
-
-          <!-- Users -->
-          <article class="stat-card stat-card--users">
-
-            <div class="stat-card__top">
-
-              <span
-                class="stat-card__icon"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24">
-
-                  <circle
-                    cx="9"
-                    cy="8"
-                    r="3"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  />
-
-                  <path
-                    d="M3 20c.7-3.4 2.7-5 6-5s5.3 1.6 6 5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                  />
-
-                  <path
-                    d="M16 6.5a3 3 0 0 1 0 5.8
-                       M18 15c1.8.6 2.8 2 3 4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                  />
-
-                </svg>
-              </span>
-
-            </div>
-
-            <div>
-
-              <span class="stat-card__value">
-                {{ overview()!.usersCount }}
-              </span>
-
-              <span class="stat-card__label">
-                {{ "admin.users" | t }}
-              </span>
-
-            </div>
-
-          </article>
-
-
-          <!-- Sellers -->
-          <article class="stat-card stat-card--sellers">
-
-            <div class="stat-card__top">
-
-              <span
-                class="stat-card__icon"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24">
-
-                  <path
-                    d="M4 10h16
-                       M5 10v9h14v-9
-                       M3 10l2-6h14l2 6
-                       M8 10v2
-                       M12 10v2
-                       M16 10v2"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-
-                </svg>
-              </span>
-
-            </div>
-
-            <div>
-
-              <span class="stat-card__value">
-                {{ overview()!.sellersCount }}
-              </span>
-
-              <span class="stat-card__label">
-                {{ "admin.activeSellers" | t }}
-              </span>
-
-            </div>
-
-          </article>
-
-
-          <!-- Orders -->
-          <article class="stat-card stat-card--orders">
-
-            <div class="stat-card__top">
-
-              <span
-                class="stat-card__icon"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24">
-
-                  <path
-                    d="M6 3h12v18H6z
-                       M9 7h6
-                       M9 11h6
-                       M9 15h4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-
-                </svg>
-              </span>
-
-            </div>
-
-            <div>
-
-              <span class="stat-card__value">
-                {{ overview()!.ordersCount }}
-              </span>
-
-              <span class="stat-card__label">
-                {{ "admin.orders" | t }}
-              </span>
-
-            </div>
-
-          </article>
-
-
-          <!-- Reviews -->
-          <article
-            class="stat-card stat-card--attention"
-            [class.has-alert]="overview()!.pendingReviewsCount > 0"
-          >
-
-            <div class="stat-card__top">
-
-              <span
-                class="stat-card__icon"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24">
-
-                  <path
-                    d="M4 5h16v11H8l-4 4V5Z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linejoin="round"
-                  />
-
-                  <path
-                    d="M8 9h8M8 12h5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                  />
-
-                </svg>
-              </span>
-
-              @if (overview()!.pendingReviewsCount > 0) {
-
-                <span
-                  class="stat-card__notification"
-                  aria-hidden="true"
-                ></span>
-
-              }
-
-            </div>
-
-            <div>
-
-              <span class="stat-card__value">
-                {{ overview()!.pendingReviewsCount }}
-              </span>
-
-              <span class="stat-card__label">
-                {{ "admin.pendingReviews" | t }}
-              </span>
-
-            </div>
-
-          </article>
-
-
-          <!-- Low Stock -->
-          <article
-            class="stat-card stat-card--warning"
-            [class.has-alert]="overview()!.lowStockVariantsCount > 0"
-          >
-
-            <div class="stat-card__top">
-
-              <span
-                class="stat-card__icon"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24">
-
-                  <path
-                    d="M12 3 21 20H3L12 3Z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linejoin="round"
-                  />
-
-                  <path
-                    d="M12 9v5
-                       M12 17h.01"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-
-                </svg>
-              </span>
-
-              @if (overview()!.lowStockVariantsCount > 0) {
-
-                <span
-                  class="stat-card__notification"
-                  aria-hidden="true"
-                ></span>
-
-              }
-
-            </div>
-
-            <div>
-
-              <span class="stat-card__value">
-                {{ overview()!.lowStockVariantsCount }}
-              </span>
-
-              <span class="stat-card__label">
-                {{ "admin.lowStock" | t }}
-              </span>
-
-            </div>
-
-          </article>
-
-        </section>
-
-      }
-
-    </main>
-
+      </div>
+    }
   </div>
-
-</div>
+</app-admin-shell>

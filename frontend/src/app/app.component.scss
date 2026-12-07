@@ -1,7 +1,7 @@
 :host { display: block; min-height: 100%; }
 
 .app-outlet {
-  min-height: 60vh;
+  min-height: 70vh;
 }
 
 .skip-link {
@@ -11,12 +11,73 @@
   background: var(--color-volt);
   color: var(--color-volt-ink);
   padding: 0.75rem 1.25rem;
-  z-index: 999;
+  z-index: 10001;
   border-radius: 0 0 var(--radius-sm) 0;
   font-weight: 700;
 }
-.skip-link:focus {
-  inset-inline-start: 0;
+.skip-link:focus { inset-inline-start: 0; }
+
+/* ---- Intro loader (first visit per session) ---------------------------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #070708;
+  color: #f5f5f4;
+  clip-path: inset(0 0 0 0);
+}
+.intro__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 0.3em 0;
+}
+.intro__mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ff7a18, #ff6324 45%, #ff3d7f);
+  color: #120400;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+}
+.intro__word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 1rem + 5vw, 4.5rem);
+  letter-spacing: -0.04em;
+}
+.intro__count {
+  position: absolute;
+  inset-block-end: 2.5rem;
+  inset-inline-end: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 6vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #ff6324;
+  font-variant-numeric: tabular-nums;
+}
+.intro__bar {
+  position: absolute;
+  inset-inline: 2.5rem;
+  inset-block-end: 1.5rem;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.intro__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff7a18, #ff6324, #ff3d7f);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 /* ---- Scroll progress bar ------------------------------------------------ */
@@ -24,44 +85,114 @@
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  height: 3px;
+  height: 2px;
   z-index: 1000;
   pointer-events: none;
   transform-origin: left center;
   transform: scaleX(var(--progress, 0));
-  background: linear-gradient(90deg, var(--color-volt), #5ee7a0, var(--color-ember));
-  box-shadow: 0 0 12px color-mix(in srgb, var(--color-volt) 60%, transparent);
+  background: var(--gradient-blaze);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-volt) 70%, transparent);
   view-transition-name: scroll-progress;
 }
 :host-context(html[dir='rtl']) .scroll-progress { transform-origin: right center; }
 
-/* ---- Back to top -------------------------------------------------------- */
+/* ---- Back to top with circular scroll progress ------------------------- */
 .back-to-top {
   position: fixed;
   inset-block-end: 1.5rem;
   inset-inline-end: 1.5rem;
   z-index: 90;
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
   display: grid;
   place-items: center;
-  border: 0;
+  border: 1px solid var(--glass-border);
   border-radius: 50%;
-  background: var(--color-volt);
-  color: var(--color-volt-ink);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--color-on-surface);
   box-shadow: var(--shadow-raised);
   opacity: 0;
   transform: translateY(20px) scale(0.6);
   pointer-events: none;
-  transition: opacity var(--dur-slow) var(--ease-standard), transform var(--dur-slow) var(--ease-standard);
+  transition: opacity var(--dur-slow) var(--ease-standard), transform var(--dur-slow) var(--ease-spring), background-color var(--dur-base), color var(--dur-base);
   view-transition-name: back-to-top;
 }
 .back-to-top.is-visible {
   opacity: 1;
   transform: none;
   pointer-events: auto;
-  animation: pulse-ring 2s ease-out 0.4s 2;
 }
-.back-to-top:hover { transform: translateY(-4px); }
-.back-to-top svg { transition: transform var(--dur-base) var(--ease-standard); }
-.back-to-top:hover svg { transform: translateY(-2px); }
+.back-to-top:hover { background: var(--color-volt); color: var(--color-volt-ink); transform: translateY(-4px); }
+.back-to-top__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 2;
+  stroke: var(--color-border);
+}
+.back-to-top__ring-fill {
+  stroke: var(--color-volt);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+}
+.back-to-top__icon { transition: transform var(--dur-base) var(--ease-spring); }
+.back-to-top:hover .back-to-top__icon { transform: translateY(-3px); }
+
+/* ---- Custom cursor ------------------------------------------------------ */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+:host-context(html.has-cursor) .cursor-dot,
+:host-context(html.has-cursor) .cursor-ring { opacity: 1; }
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--color-volt);
+}
+.cursor-dot.is-hidden { opacity: 0 !important; }
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid color-mix(in srgb, var(--color-on-surface) 35%, transparent);
+  transition: opacity 0.3s, width 0.35s var(--ease-expo), height 0.35s var(--ease-expo), margin 0.35s var(--ease-expo),
+    background-color 0.35s, border-color 0.35s;
+}
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-volt) 18%, transparent);
+}
+.cursor-ring.is-label {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-color: transparent;
+  background: var(--color-volt);
+}
+.cursor-ring.is-down { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+.cursor-ring__label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-volt-ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cursor-ring.is-label .cursor-ring__label { opacity: 1; }

@@ -1,403 +1,227 @@
-/* =========================================================
-   FOOTER
-========================================================= */
+:host { display: block; }
 
 .footer {
+  position: relative;
+  isolation: isolate;
   margin-block-start: var(--space-xl);
-
-  background: var(--color-ink);
-
-  color: var(--color-surface);
-}
-
-
-/* =========================================================
-   DARK MODE
-========================================================= */
-
-:root[data-theme='dark'] .footer {
+  padding-block-start: var(--space-lg);
   background: var(--color-surface-raised);
-
-  color: var(--color-on-surface);
+  border-block-start: 1px solid var(--color-border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow: hidden;
+}
+.footer__glow {
+  position: absolute;
+  inset: auto -10% -40% -10%;
+  height: 70%;
+  background: radial-gradient(45% 60% at 50% 70%, color-mix(in srgb, var(--color-volt) 30%, transparent), transparent 70%);
+  filter: blur(50px);
+  z-index: -1;
+  pointer-events: none;
 }
 
+/* ---- CTA --------------------------------------------------------------- */
+.footer__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block-end: var(--space-lg);
+  border-block-end: 1px solid var(--color-border);
+}
+.footer__cta-title {
+  margin-block-start: 0.8rem;
+  max-width: 14ch;
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+:host-context(html[dir='rtl']) .footer__cta-title { line-height: 1.3; letter-spacing: 0; }
+.footer__cta-orb {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  gap: 0.3rem;
+  width: clamp(130px, 9rem + 4vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gradient-blaze);
+  color: #120400;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 30px 70px -25px var(--color-volt);
+  transition: transform 0.6s var(--ease-spring), box-shadow 0.4s;
+}
+.footer__cta-orb::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--color-volt) 60%, transparent);
+  animation: spin-slow 18s linear infinite;
+}
+.footer__cta-orb:hover { transform: scale(1.08) rotate(-6deg); }
+.footer__cta-orb-text { max-width: 9ch; font-size: 0.95rem; line-height: 1.2; }
 
-/* =========================================================
-   FOOTER TOP
-========================================================= */
-
+/* ---- Links grid -------------------------------------------------------- */
 .footer__top {
   display: grid;
-
-  grid-template-columns:
-    1.4fr 1fr 1fr 1.2fr;
-
+  grid-template-columns: 1.5fr 1fr 1fr 1.6fr;
   gap: var(--space-lg);
-
-  padding-block: var(--space-xl);
+  padding-block: var(--space-lg);
 }
-
-
-/* =========================================================
-   BRAND
-========================================================= */
-
-.footer__brand {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: var(--space-2xs);
-
-  max-width: 30ch;
-
-  min-width: 0;
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
 }
-
-
 .footer__mark {
-  background: var(--color-volt);
-
-  color: var(--color-volt-ink);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gradient-blaze);
+  color: #120400;
 }
-
-
-/* =========================================================
-   TAGLINE
-========================================================= */
-
 .footer__tagline {
-  color: color-mix(in srgb,
-      var(--color-surface) 65%,
-      transparent);
-
-  line-height: 1.7;
-}
-
-:root[data-theme='dark'] .footer__tagline {
+  margin-block: 1rem 1.25rem;
+  max-width: 32ch;
   color: var(--color-on-surface-muted);
 }
-
-
-/* =========================================================
-   FOOTER COLUMNS
-========================================================= */
-
-.footer__col {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: var(--space-xs);
-
-  min-width: 0;
+.footer__social { display: flex; gap: 0.5rem; }
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  color: var(--color-on-surface-muted);
+  transition: background-color var(--dur-base), color var(--dur-base), transform 0.5s var(--ease-spring), border-color var(--dur-base);
+}
+.footer__social a:hover {
+  background: var(--color-volt);
+  border-color: transparent;
+  color: var(--color-volt-ink);
+  transform: translateY(-4px) rotate(-8deg);
 }
 
-
+.footer__heading {
+  margin-block-end: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-muted);
+}
+:host-context(html[dir='rtl']) .footer__heading { font-family: var(--font-arabic); letter-spacing: 0; font-size: 0.85rem; }
+.footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
 .footer__col a {
-  color: color-mix(in srgb,
-      var(--color-surface) 80%,
-      transparent);
-
-  font-size: 0.9rem;
-
-  text-decoration: none;
-
-  line-height: 1.6;
-
-  transition:
-    color var(--dur-fast) var(--ease-standard),
-    transform var(--dur-fast) var(--ease-standard);
+  position: relative;
+  font-weight: 600;
+  transition: color var(--dur-base), transform var(--dur-base) var(--ease-expo);
 }
-
-
-:root[data-theme='dark'] .footer__col a {
-  color: var(--color-on-surface-muted);
+.footer__col a::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-volt);
+  transform: translateY(-50%) scale(0);
+  transition: transform var(--dur-base) var(--ease-spring);
 }
+.footer__col a:hover { color: var(--color-volt); transform: translateX(10px); }
+:host-context(html[dir='rtl']) .footer__col a:hover { transform: translateX(-10px); }
+.footer__col a:hover::before { transform: translateY(-50%) scale(1); }
 
-
-.footer__col a:hover {
-  color: var(--color-volt);
-}
-
-
-/* =========================================================
-   NEWSLETTER
-========================================================= */
-
+.footer__note { font-size: 0.875rem; color: var(--color-on-surface-muted); margin-block: -0.4rem 1rem; }
 .footer__newsletter-form {
   display: flex;
-
   align-items: center;
-
-  gap: var(--space-2xs);
-
-  width: 100%;
-
-  min-width: 0;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  transition: border-color var(--dur-base), box-shadow var(--dur-base);
 }
-
-
+.footer__newsletter-form:focus-within {
+  border-color: var(--color-volt);
+  box-shadow: 0 0 0 4px var(--color-volt-soft);
+}
 .footer__newsletter-form input {
   flex: 1;
-
   min-width: 0;
-
-  width: 100%;
-
-  box-sizing: border-box;
-
-  padding: 0.6rem 0.8rem;
-
-  border-radius: var(--radius-pill);
-
-  border: 1px solid rgba(255, 255, 255, 0.2);
-
-  background: rgba(255, 255, 255, 0.06);
-
-  color: inherit;
-
-  outline: none;
-
-  transition:
-    border-color var(--dur-fast) var(--ease-standard),
-    box-shadow var(--dur-fast) var(--ease-standard);
-}
-
-
-.footer__newsletter-form input::placeholder {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-
-.footer__newsletter-form input:focus {
-  border-color: var(--color-volt);
-
-  box-shadow:
-    0 0 0 3px color-mix(in srgb,
-      var(--color-volt) 18%,
-      transparent);
-}
-
-
-/* =========================================================
-   NEWSLETTER BUTTON
-========================================================= */
-
-.footer__newsletter-form button {
-  flex-shrink: 0;
-
-  min-height: 38px;
-
-  padding-inline: 1rem;
-
+  padding-inline: 0.9rem;
   border: 0;
-
-  border-radius: var(--radius-pill);
-
+  background: transparent;
+  outline: none;
+}
+.footer__submit {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
   background: var(--color-volt);
-
   color: var(--color-volt-ink);
-
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    transform var(--dur-fast) var(--ease-standard),
-    opacity var(--dur-fast) var(--ease-standard);
+  transition: transform 0.4s var(--ease-spring), background-color var(--dur-base);
 }
+.footer__submit:hover { transform: rotate(-20deg) scale(1.06); }
+.footer__submit.is-done { background: var(--color-success); color: #fff; animation: pop-in 0.5s var(--ease-spring); }
 
-
-.footer__newsletter-form button:hover {
-  opacity: 0.9;
+/* ---- Wordmark ---------------------------------------------------------- */
+.footer__wordmark {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-inline: var(--container-pad);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 0.2rem + 14.2vw, 16rem);
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  user-select: none;
+  direction: ltr;
 }
-
-
-.footer__newsletter-form button:active {
-  transform: scale(0.96);
+.footer__letter {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--color-on-surface) 10%, color-mix(in srgb, var(--color-on-surface) 10%, transparent) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 0.5s var(--ease-spring);
 }
-
-
-/* =========================================================
-   FOOTER BOTTOM
-========================================================= */
+.footer__letter:hover {
+  background-image: var(--gradient-blaze);
+}
 
 .footer__bottom {
-  border-block-start:
-    1px solid rgba(255, 255, 255, 0.1);
-
-  padding-block: var(--space-sm);
-
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--color-border);
   font-size: 0.8rem;
-
-  color: color-mix(in srgb,
-      var(--color-surface) 65%,
-      transparent);
-}
-
-
-:root[data-theme='dark'] .footer__bottom {
   color: var(--color-on-surface-muted);
-
-  border-color: var(--color-border);
 }
 
-
-/* =========================================================
-   LARGE TABLETS
-========================================================= */
-
-@media (max-width: 1100px) {
-
-  .footer__top {
-    grid-template-columns:
-      1.3fr 1fr 1fr;
-
-    gap: var(--space-md);
-  }
-
+@media (max-width: 900px) {
+  .footer__top { grid-template-columns: 1fr 1fr; }
+  .footer__brand, .footer__newsletter { grid-column: 1 / -1; }
 }
-
-
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media (max-width: 860px) {
-
-  .footer__top {
-    grid-template-columns:
-      1fr 1fr;
-
-    gap: var(--space-lg) var(--space-md);
-
-    padding-block: var(--space-lg);
-  }
-
-
-  .footer__brand {
-    max-width: 36ch;
-  }
-
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 560px) {
-
-  .footer {
-    margin-block-start: var(--space-lg);
-  }
-
-
-  .footer__top {
-    grid-template-columns: 1fr;
-
-    gap: var(--space-lg);
-
-    padding-block: var(--space-lg);
-  }
-
-
-  .footer__brand {
-    max-width: 100%;
-  }
-
-
-  .footer__col {
-    gap: var(--space-2xs);
-  }
-
-
-  .footer__col a {
-    font-size: 0.92rem;
-
-    min-height: 32px;
-
-    display: flex;
-
-    align-items: center;
-  }
-
-
-  /* -------------------------------------------------------
-     Newsletter
-  ------------------------------------------------------- */
-
-  .footer__newsletter-form {
-    flex-direction: column;
-
-    align-items: stretch;
-
-    gap: var(--space-xs);
-  }
-
-
-  .footer__newsletter-form input,
-  .footer__newsletter-form button {
-    width: 100%;
-
-    min-height: 42px;
-
-    box-sizing: border-box;
-  }
-
-
-  /* -------------------------------------------------------
-     Bottom
-  ------------------------------------------------------- */
-
-  .footer__bottom {
-    padding-block: var(--space-sm);
-
-    text-align: center;
-
-    line-height: 1.6;
-  }
-
-}
-
-
-/* =========================================================
-   VERY SMALL PHONES
-========================================================= */
-
-@media (max-width: 360px) {
-
-  .footer__top {
-    gap: var(--space-md);
-
-    padding-block: var(--space-md);
-  }
-
-
-  .footer__newsletter-form input,
-  .footer__newsletter-form button {
-    min-height: 40px;
-  }
-
-
-  .footer__col a {
-    font-size: 0.88rem;
-  }
-
-}
-
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .footer__col a,
-  .footer__newsletter-form input,
-  .footer__newsletter-form button {
-    transition: none;
-  }
-
+@media (max-width: 600px) {
+  .footer__cta { flex-direction: column; align-items: flex-start; }
 }

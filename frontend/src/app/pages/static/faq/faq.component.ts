@@ -6,10 +6,12 @@ import { RevealDirective } from '../../../core/motion/reveal.directive';
 
 interface FaqEntry { qAr: string; qEn: string; aAr: string; aEn: string; }
 
+import { PageHeroComponent } from "../../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, RevealDirective],
+  imports: [PageHeroComponent, CommonModule, TranslatePipe, RevealDirective],
   templateUrl: './faq.component.html',
   styleUrl: './faq.component.scss'
 })

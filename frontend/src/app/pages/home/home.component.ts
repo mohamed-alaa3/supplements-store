@@ -2,16 +2,19 @@ import { CommonModule } from "@angular/common";
 import {
   Component,
   ElementRef,
+  NgZone,
   OnDestroy,
   OnInit,
   ViewChild,
   computed,
+  inject,
   signal,
 } from "@angular/core";
 
 import { RouterLink } from "@angular/router";
 
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Swiper from "swiper";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 
@@ -32,7 +35,12 @@ import { RevealDirective } from "../../core/motion/reveal.directive";
 import { MagneticDirective } from "../../core/motion/magnetic.directive";
 import { CountUpDirective } from "../../core/motion/count-up.directive";
 import { TiltDirective } from "../../core/motion/tilt.directive";
-import { ParallaxDirective } from "../../core/motion/parallax.directive";
+import { SplitTextDirective } from "../../core/motion/split-text.directive";
+import { ScrollHighlightDirective } from "../../core/motion/scroll-highlight.directive";
+import { SpotlightDirective } from "../../core/motion/spotlight.directive";
+import { SmoothScrollService } from "../../core/motion/smooth-scroll.service";
+
+gsap.registerPlugin(ScrollTrigger);
 
 import { ProductCardComponent } from "../../shared/components/product-card/product-card.component";
 import { SectionHeaderComponent } from "../../shared/components/section-header/section-header.component";
@@ -54,7 +62,9 @@ type AsyncState = "loading" | "success" | "empty" | "error";
     MagneticDirective,
     CountUpDirective,
     TiltDirective,
-    ParallaxDirective,
+    SplitTextDirective,
+    ScrollHighlightDirective,
+    SpotlightDirective,
     ProductCardComponent,
     SectionHeaderComponent,
     LoadingSkeletonComponent,
@@ -87,6 +97,18 @@ export class HomeComponent implements OnInit, OnDestroy {
   @ViewChild("bannerSwiperEl")
   bannerSwiperEl?: ElementRef<HTMLElement>;
 
+  @ViewChild("heroCopy") heroCopy?: ElementRef<HTMLElement>;
+  @ViewChild("heroStage") heroStage?: ElementRef<HTMLElement>;
+  @ViewChild("heroBackword") heroBackword?: ElementRef<HTMLElement>;
+  @ViewChild("heroProof") heroProof?: ElementRef<HTMLElement>;
+  @ViewChild("manifesto") manifesto?: ElementRef<HTMLElement>;
+  @ViewChild("goalsSection") goalsSection?: ElementRef<HTMLElement>;
+  @ViewChild("goalsPin") goalsPin?: ElementRef<HTMLElement>;
+  @ViewChild("goalsTrack") goalsTrack?: ElementRef<HTMLElement>;
+  @ViewChild("goalsProgress") goalsProgress?: ElementRef<HTMLElement>;
+  @ViewChild("bannersFrame") bannersFrame?: ElementRef<HTMLElement>;
+  @ViewChild("stack") stack?: ElementRef<HTMLElement>;
+
   /* ------------------------------------------------------------------------
      State
   ------------------------------------------------------------------------ */
@@ -107,12 +129,47 @@ export class HomeComponent implements OnInit, OnDestroy {
   bundlesState = signal<AsyncState>("loading");
 
   private bannerSwiper?: Swiper;
+  private zone = inject(NgZone);
+  private smooth = inject(SmoothScrollService);
+  private heroCtx?: gsap.Context;
+  private goalsCtx?: gsap.MatchMedia;
+  private bannersCtx?: gsap.Context;
+  private stackCtx?: gsap.Context;
+
+  readonly activeTab = signal<"featured" | "best">("featured");
+  readonly activeState = computed(() =>
+    this.activeTab() === "featured" ? this.featuredState() : this.bestSellersState(),
+  );
+  readonly activeProducts = computed(() =>
+    this.activeTab() === "featured" ? this.featured() : this.bestSellers(),
+  );
+  readonly codeCopied = signal(false);
+
+  readonly avatars = [
+    "linear-gradient(135deg,#ff7a18,#ff3d7f)",
+    "linear-gradient(135deg,#5ee1ff,#7c4dff)",
+    "linear-gradient(135deg,#3ddc84,#0a9bc4)",
+    "linear-gradient(135deg,#ffb020,#ff6324)",
+  ];
+
+  readonly tickerWords = computed(() =>
+    this.lang.lang() === "ar"
+      ? ["بروتين", "كرياتين", "طاقة", "تعافي", "ضخامة", "تنشيف", "فيتامينات", "أداء"]
+      : ["Protein", "Creatine", "Energy", "Recovery", "Mass", "Cutting", "Vitamins", "Performance"],
+  );
+
+  readonly manifestoText = computed(() =>
+    this.lang.pick(
+      "إحنا مش مجرد متجر. كل عبوة عندنا جاية من الموزع الرسمي، مختومة ومتحقق منها، علشان كل جرام تاخده يقربك خطوة من هدفك — من غير غش ومن غير حظ.",
+      "We are not just another store. Every tub we ship comes straight from the official distributor, sealed and batch-verified, so every gram you take moves you closer to your goal — no fakes, no guesswork.",
+    ),
+  );
 
   /** Hero headline split into lines so each can slide up from a mask. */
   readonly heroLines = computed(() =>
     this.lang.lang() === "ar"
       ? ["تمرّن بقوة.", "تعافَ بذكاء."]
-      : ["Train harder.", "Recover smarter."],
+      : ["Train hard.", "Recover smart."],
   );
 
   /** Up to three real product shots float in the hero stage. */
@@ -219,10 +276,15 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     setTimeout(() => {
       this.playHeroEntrance();
+      this.setupHeroScroll();
     }, 0);
   }
 
   ngOnDestroy(): void {
+    this.heroCtx?.revert();
+    this.goalsCtx?.revert();
+    this.bannersCtx?.revert();
+    this.stackCtx?.revert();
     if (this.bannerSwiper) {
       this.bannerSwiper.destroy(true, true);
       this.bannerSwiper = undefined;
@@ -239,6 +301,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.heroTitle,
       this.heroSubtitle,
       this.heroCta,
+      this.heroProof,
       this.heroMedia,
     ]
       .map((ref) => ref?.nativeElement)
@@ -323,6 +386,10 @@ export class HomeComponent implements OnInit, OnDestroy {
       );
     }
 
+    if (this.heroProof) {
+      tl.fromTo(this.heroProof.nativeElement, { y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.3");
+    }
+
     if (this.heroMedia) {
       tl.fromTo(
         this.heroMedia.nativeElement,
@@ -344,6 +411,131 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   /* ------------------------------------------------------------------------
+     Scroll-driven scenes (GSAP ScrollTrigger)
+  ------------------------------------------------------------------------ */
+
+  /** Hero copy drifts up and the product stage sinks/rotates while scrolling away. */
+  private setupHeroScroll(): void {
+    const hero = this.heroSection?.nativeElement;
+    if (!hero || !this.motion.canAnimate()) return;
+    this.zone.runOutsideAngular(() => {
+      this.heroCtx = gsap.context(() => {
+        const trigger = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 };
+        if (this.heroCopy) gsap.to(this.heroCopy.nativeElement, { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger: trigger });
+        if (this.heroStage) gsap.to(this.heroStage.nativeElement, { yPercent: 22, scale: 0.86, rotate: -6, ease: "none", scrollTrigger: trigger });
+        if (this.heroBackword) {
+          const dir = this.lang.lang() === "ar" ? 1 : -1;
+          gsap.fromTo(this.heroBackword.nativeElement, { xPercent: 0 }, { xPercent: 22 * dir, ease: "none", scrollTrigger: { ...trigger, start: "top bottom" } });
+        }
+      }, hero);
+    });
+  }
+
+  /** Desktop: pin the categories section and translate the rail horizontally. */
+  private setupGoals(): void {
+    const section = this.goalsSection?.nativeElement;
+    const pin = this.goalsPin?.nativeElement;
+    const track = this.goalsTrack?.nativeElement;
+    if (!section || !pin || !track || !this.motion.canAnimate()) return;
+
+    this.goalsCtx?.revert();
+    this.zone.runOutsideAngular(() => {
+      this.goalsCtx = gsap.matchMedia();
+      this.goalsCtx.add("(min-width: 900px)", () => {
+        const rtl = document.documentElement.dir === "rtl";
+        const distance = () => Math.max(0, track.scrollWidth - track.clientWidth);
+        gsap.to(track, {
+          x: () => (rtl ? distance() : -distance()),
+          ease: "none",
+          scrollTrigger: {
+            trigger: pin,
+            start: "top top",
+            end: () => "+=" + distance(),
+            pin: true,
+            scrub: 0.8,
+            refreshPriority: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              this.goalsProgress?.nativeElement.style.setProperty("transform", `scaleX(${self.progress.toFixed(3)})`);
+            },
+          },
+        });
+        gsap.from(track.querySelectorAll(".goal-card"), {
+          yPercent: 30,
+          rotate: rtl ? -4 : 4,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 1,
+          ease: "expo.out",
+          scrollTrigger: { trigger: pin, start: "top 75%", once: true },
+        });
+      });
+      ScrollTrigger.sort();
+      this.smooth.refresh();
+    });
+  }
+
+  /** Banner frame opens from a rounded inset to full width as it enters. */
+  private setupBannerReveal(): void {
+    const frame = this.bannersFrame?.nativeElement;
+    if (!frame || !this.motion.canAnimate()) return;
+    this.bannersCtx?.revert();
+    this.zone.runOutsideAngular(() => {
+      this.bannersCtx = gsap.context(() => {
+        gsap.fromTo(
+          frame,
+          { clipPath: "inset(6% 10% 6% 10% round 48px)" },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 32px)",
+            ease: "none",
+            scrollTrigger: { trigger: frame, start: "top bottom", end: "top 25%", scrub: 0.6 },
+          },
+        );
+        gsap.fromTo(
+          frame.querySelectorAll(".hero-banner-slide img"),
+          { scale: 1.25 },
+          { scale: 1, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } },
+        );
+      }, frame);
+      this.smooth.refresh();
+    });
+  }
+
+  /** Each bundle card shrinks and dims as the next one slides over it. */
+  private setupStack(): void {
+    const stack = this.stack?.nativeElement;
+    if (!stack || !this.motion.canAnimate()) return;
+    this.stackCtx?.revert();
+    this.zone.runOutsideAngular(() => {
+      this.stackCtx = gsap.context(() => {
+        const cards = gsap.utils.toArray<HTMLElement>(".stack-card", stack);
+        cards.forEach((card, i) => {
+          const next = cards[i + 1];
+          if (!next) return;
+          gsap.to(card, {
+            scale: 0.9 + i * 0.02,
+            filter: "brightness(0.55)",
+            ease: "none",
+            scrollTrigger: { trigger: next, start: "top 85%", end: "top 20%", scrub: true },
+          });
+        });
+      }, stack);
+      this.smooth.refresh();
+    });
+  }
+
+  scrollToManifesto(): void {
+    const el = this.manifesto?.nativeElement;
+    if (el) this.smooth.scrollTo(el, -80);
+  }
+
+  copyCode(): void {
+    navigator.clipboard?.writeText("WELCOME10").catch(() => undefined);
+    this.codeCopied.set(true);
+    setTimeout(() => this.codeCopied.set(false), 2200);
+  }
+
+  /* ------------------------------------------------------------------------
      Banners
   ------------------------------------------------------------------------ */
 
@@ -357,6 +549,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         if (res.data.length) {
           setTimeout(() => {
             this.initBannerSwiper();
+            this.setupBannerReveal();
           }, 0);
         }
       },
@@ -464,9 +657,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   private loadCategories(): void {
     this.categoryService.list().subscribe({
       next: (res) => {
-        this.categories.set(res.data.slice(0, 6));
+        this.categories.set(res.data.slice(0, 8));
 
         this.categoriesState.set(res.data.length ? "success" : "empty");
+        if (res.data.length) setTimeout(() => this.setupGoals(), 0);
       },
 
       error: () => {
@@ -485,6 +679,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.bundles.set(res.data.slice(0, 4));
 
         this.bundlesState.set(res.data.length ? "success" : "empty");
+        if (res.data.length) setTimeout(() => this.setupStack(), 0);
       },
 
       error: () => {

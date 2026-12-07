@@ -13,10 +13,12 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
 
 type AsyncState = 'loading' | 'success' | 'empty' | 'error';
 
+import { PageHeroComponent } from "../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: 'app-orders',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, RevealDirective, LoadingSkeletonComponent, EmptyStateComponent],
+  imports: [PageHeroComponent, CommonModule, RouterLink, TranslatePipe, RevealDirective, LoadingSkeletonComponent, EmptyStateComponent],
   templateUrl: './orders.component.html',
   styleUrl: './orders.component.scss'
 })

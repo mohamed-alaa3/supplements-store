@@ -24,11 +24,13 @@ import { TranslatePipe } from "../../../core/i18n/translate.pipe";
 
 import { EmailVerificationModalComponent } from "../../../components/auth/email-verification-modal/email-verification-modal.component";
 
+import { AuthShowcaseComponent } from "../../../shared/components/auth-showcase/auth-showcase.component";
+
 @Component({
   selector: "app-login",
   standalone: true,
 
-  imports: [
+  imports: [AuthShowcaseComponent, 
     CommonModule,
     FormsModule,
     RouterLink,

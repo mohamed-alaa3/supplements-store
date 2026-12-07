@@ -35,10 +35,12 @@ type AsyncState = 'loading' | 'success' | 'empty' | 'error';
  * denormalized display fields on BundleItemRule) would be more efficient
  * and is worth adding to the backend brief for a larger catalog.
  */
+import { PageHeroComponent } from "../../shared/components/page-hero/page-hero.component";
+
 @Component({
   selector: 'app-bundle-builder',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, QuantitySelectorComponent, LoadingSkeletonComponent, EmptyStateComponent],
+  imports: [PageHeroComponent, CommonModule, RouterLink, TranslatePipe, QuantitySelectorComponent, LoadingSkeletonComponent, EmptyStateComponent],
   templateUrl: './bundle-builder.component.html',
   styleUrl: './bundle-builder.component.scss'
 })

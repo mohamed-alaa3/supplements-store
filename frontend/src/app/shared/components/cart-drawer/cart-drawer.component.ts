@@ -6,6 +6,7 @@ import {
   Injector,
   OnDestroy,
   ViewChild,
+  computed,
   effect,
   inject,
 } from "@angular/core";
@@ -57,6 +58,15 @@ export class CartDrawerComponent implements AfterViewInit, OnDestroy {
 
   private drawerEffect?: EffectRef;
 
+  /** Free delivery threshold (EGP) shown as a progress meter. */
+  readonly freeShipping = 1500;
+  readonly shipRemaining = computed(() =>
+    Math.max(0, Math.round(this.freeShipping - (this.cart.cart()?.subtotal ?? 0))).toLocaleString("en-US"),
+  );
+  readonly shipProgress = computed(() =>
+    Math.min(1, (this.cart.cart()?.subtotal ?? 0) / this.freeShipping).toFixed(3),
+  );
+
   /**
    * Prevents the first render from playing an animation.
    * This also prevents the drawer from flashing during refresh.
@@ -88,7 +98,7 @@ export class CartDrawerComponent implements AfterViewInit, OnDestroy {
     panel: HTMLElement,
     backdrop: HTMLElement,
   ): void {
-    const fromX = this.lang.isRtl() ? "-100%" : "100%";
+    const fromX = this.lang.isRtl() ? "-112%" : "112%";
 
     // Stop previous animations.
     gsap.killTweensOf([panel, backdrop]);
@@ -157,9 +167,15 @@ export class CartDrawerComponent implements AfterViewInit, OnDestroy {
       // Drawer animation.
       gsap.to(panel, {
         x: "0%",
-        duration: 0.4,
-        ease: "power3.out",
+        duration: 0.75,
+        ease: "expo.out",
       });
+
+      gsap.fromTo(
+        panel.querySelectorAll(".drawer-item, .drawer-ship, .drawer-panel__footer, .drawer-panel__empty > *"),
+        { opacity: 0, x: this.lang.isRtl() ? -40 : 40 },
+        { opacity: 1, x: 0, duration: 0.6, stagger: 0.05, delay: 0.15, ease: "expo.out", clearProps: "transform,opacity" },
+      );
 
       return;
     }
@@ -181,8 +197,8 @@ export class CartDrawerComponent implements AfterViewInit, OnDestroy {
 
     gsap.to(panel, {
       x: fromX,
-      duration: 0.35,
-      ease: "power2.in",
+      duration: 0.45,
+      ease: "expo.in",
 
       onComplete: () => {
         gsap.set(panel, {

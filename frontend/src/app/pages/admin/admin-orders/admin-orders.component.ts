@@ -34,10 +34,12 @@ interface AdminOrdersResponse {
   meta?: OrdersMeta;
 }
 
+import { AdminShellComponent } from "../../../shared/components/admin-shell/admin-shell.component";
+
 @Component({
   selector: "app-admin-orders",
   standalone: true,
-  imports: [
+  imports: [AdminShellComponent, 
     CommonModule,
     FormsModule,
     LoadingSkeletonComponent,
